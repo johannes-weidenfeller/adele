@@ -113,21 +113,8 @@ figure { margin: 0; min-width: 0; }
 
 /* ---------- teaser ---------- */
 .teaser { padding-bottom: clamp(1.75rem, 5vw, 3rem); }
-.teaser img { display: block; width: 100%; height: auto; }
+.teaser img, .teaser video { display: block; width: 100%; height: auto; background: #000; }
 .teaser figcaption { margin: 0.4rem 0 0; color: var(--muted); }
-.teaser-missing {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4926 / 2714;   /* paper Fig. 1; replace when the poster teaser arrives */
-  padding: 1.5rem;
-  border: 1px dashed #c6ccd5;
-  border-radius: .5rem;
-  background: var(--surface);
-  color: var(--muted);
-  text-align: center;
-}
-.teaser-missing[hidden] { display: none; }
-.teaser-missing code { font-size: .9em; }
 
 .teaser figcaption,
 .abstract p,
@@ -315,7 +302,9 @@ h3.subhead {
 .component-panel { animation: method-reveal 180ms ease-out; }
 .component-text { max-width: 47rem; margin: 0 auto 1rem; }
 .component-text p + p { margin-top: .6rem; }
-.component-panel figure img { display: block; width: 100%; height: auto; }
+.component-panel figure :is(img, video) { display: block; width: 100%; height: auto; }
+.component-panel figure video { background: #000; border-radius: .25rem; }
+.offset-figure { max-width: 40rem; margin-inline: auto; }
 .component-panel figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; text-align: center; text-wrap: balance; }
 .todo-note {
   margin: .6rem auto 0 !important;
@@ -577,4 +566,31 @@ h3.subhead {
   background: var(--surface);
   color: var(--muted);
   font-weight: 600;
+}
+
+/* ---------- failure cases (layout as on the Jojo4D page) ---------- */
+.limitations {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.limitations-intro { max-width: 47rem; margin: 0 auto; }
+.failure-case { max-width: 47rem; margin: 1.6rem auto 0; }
+.failure-case h3 {
+  margin: 0 0 .6rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--line);
+  color: #173752;
+  font-size: 1.15rem;
+}
+.failure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+}
+.failure-pair figure { margin: 0; }
+.failure-pair img { display: block; width: 100%; height: auto; border-radius: .25rem; }
+.failure-pair figcaption { margin-top: .22rem; color: var(--muted); font-size: .86rem; text-align: center; }
+.failure-note { margin-top: .5rem !important; color: var(--muted); font-size: .93rem; }
+@media (max-width: 30rem) {
+  .failure-pair { grid-template-columns: 1fr; }
 }

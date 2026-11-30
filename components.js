@@ -1,4 +1,4 @@
-// Tab switchers (key components, quantitative tables) and the hybrid-training figure.
+// Tab switchers (key components, quantitative tables), the hybrid-training figure and the looping clips.
 {
   function tabs(root) {
     const buttons = [...root.querySelectorAll('[role="tab"]')];
@@ -42,5 +42,31 @@
     node.setAttribute('role', 'img');
     node.setAttribute('aria-label', 'Renderings of a Lego scene early, midway and late in training for volumetric and mesh-based rendering, above a plot in which the volumetric loss weight falls to zero while the mesh weight rises to one between iterations 1000 and 3000.');
     node.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
+  }
+
+  // Looping clips (teaser, adaptive grid): muted autoplay while on screen.
+  // With reduced motion they stay on the poster frame and get controls instead.
+  const clips = [...document.querySelectorAll('video[data-loop]')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function settle() {
+    for (const v of clips) {
+      v.muted = true;
+      v.controls = still.matches;
+      if (still.matches) v.pause();
+    }
+  }
+  settle();
+  still.addEventListener('change', settle);
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (still.matches) continue;
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }
+    }, { threshold: 0.25 });
+    clips.forEach(v => seen.observe(v));
+  } else if (!still.matches) {
+    clips.forEach(v => v.play().catch(() => {}));
   }
 }

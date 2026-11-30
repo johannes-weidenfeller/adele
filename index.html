@@ -11,7 +11,10 @@
   <meta property="og:description" content="Mesh-native reconstruction with an adaptive Delaunay tetrahedral grid, hybrid volumetric and mesh-based training, and depth-offset rendering. SIGGRAPH Asia 2026.">
   <meta property="og:url" content="https://johannes-weidenfeller.github.io/adele/">
   <link rel="canonical" href="https://johannes-weidenfeller.github.io/adele/">
-  <!-- TODO: add og:image / twitter:image once the teaser exists (1200x630 social preview). -->
+  <meta property="og:image" content="https://johannes-weidenfeller.github.io/adele/static/images/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://johannes-weidenfeller.github.io/adele/static/images/social.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <script src="static/js/weights-fig.js" defer></script>
@@ -60,16 +63,15 @@
   <main>
     <section id="teaser" class="teaser container" aria-label="Teaser">
       <figure>
-        <!-- Teaser slot: save the poster teaser as static/images/teaser.webp and it appears here. -->
-        <img src="static/images/teaser.webp" alt="ADELE mesh reconstructions compared with baseline meshes"
-             onerror="this.hidden = true; this.nextElementSibling.hidden = false;">
-        <div class="teaser-missing" hidden>
-          <p>Teaser figure goes here.<br>Save it as <code>static/images/teaser.webp</code>.</p>
-        </div>
+        <video class="loop-video" data-loop muted loop playsinline preload="auto" width="1920" height="1080"
+               poster="static/videos/teaser-poster.webp"
+               aria-label="Rotating ADELE meshes of NeRF-Synthetic and BlendedMVS scenes, each next to some of its input images, ending in a grid of fifteen reconstructions.">
+          <source src="static/videos/teaser.mp4" type="video/mp4">
+        </video>
         <figcaption>
           ADELE optimizes a mesh directly from multi-view images. Its locally refinable tetrahedral grid and depth-offset rendering
-          recover sharp geometric detail with well-distributed triangles, where Gaussian-based and mesh-Gaussian hybrid methods
-          leave artifacts or oversmoothed surfaces.
+          recover sharp geometric detail with well-distributed triangles. The meshes are shown in clay shading, with their
+          per-vertex colors and as normal maps.
         </figcaption>
       </figure>
     </section>
@@ -135,9 +137,12 @@
             </p>
           </div>
           <figure>
-            <img src="static/components/adaptive-grid.webp" width="1800" height="583" loading="lazy"
-                 alt="A uniform cube of grid vertices contracts over the optimization into a grid shaped like the scene, from which a mesh of scissors and blocks is extracted.">
-            <figcaption>Starting from a uniform initialization, the grid adapts to the scene through vertex movement, densification and pruning.</figcaption>
+            <video class="loop-video" data-loop muted loop playsinline preload="metadata" width="1920" height="1080"
+                   poster="static/components/adaptive-grid-poster.webp"
+                   aria-label="Optimization of the Lego scene from a sphere to the final mesh. The tetrahedral grid glows blue around the mesh and contracts onto the surface, next to the current rendering and the ground-truth image of one training view.">
+              <source src="static/components/adaptive-grid.mp4" type="video/mp4">
+            </video>
+            <figcaption>Optimization on Lego, from a sphere to the final mesh. The blue glow is the tetrahedral grid: it is densest where it glows brightest and concentrates around the surface as vertices move, new vertices are inserted and unused ones are pruned. On the right, the current rendering and the ground-truth image of one training view.</figcaption>
           </figure>
         </div>
 
@@ -159,12 +164,11 @@
               With more samples, the image-loss gradients on the mesh point more along the viewing direction. This lets the surface move along the ray, which corrects convex artifacts and recovers concave structures.
             </p>
           </div>
-          <figure>
-            <img src="static/components/offset-sampling.webp" width="1800" height="516" loading="lazy"
-                 alt="Three renderings of a house colored by gradient alignment for one, three and five samples, with mean alignment rising from 0.40 to 0.47 to 0.54.">
-            <figcaption>Alignment between the mesh gradient and the viewing direction for N = 1, 3 and 5 offset samples (red is aligned, blue is perpendicular).</figcaption>
+          <figure class="offset-figure">
+            <img src="static/components/offset-rendering.webp" width="1800" height="1602" loading="lazy"
+                 alt="Top: a camera ray crosses the mesh surface, and sample points along the ray are placed by inverse sampling a sigmoid opacity curve, so they cluster near the surface. Bottom: three renderings of a house colored by gradient alignment for one, three and five samples, with mean alignment rising from 0.40 to 0.47 to 0.54.">
+            <figcaption>Top: samples along a camera ray, placed by inverse sampling the sigmoid opacity, cluster around the surface. Bottom: alignment between the mesh gradient and the viewing direction for N = 1, 3 and 5 offset samples (red is aligned, blue is perpendicular).</figcaption>
           </figure>
-          <p class="todo-note">TODO (for Johannes): this is paper Fig. 4. A small diagram of the samples along a ray (as in the overview figure) might explain the idea better. Keep or replace?</p>
         </div>
       </div>
     </section>
@@ -226,6 +230,32 @@
   year      = {2026},
   doi       = {10.1145/3829340.3842214}
 }</code></pre>
+    </section>
+
+    <section id="limitations" class="section limitations" aria-labelledby="limitations-title">
+      <div class="container">
+        <h2 id="limitations-title">Failure cases</h2>
+        <p class="section-prose limitations-intro">
+          ADELE fits the surface to the input images. Where the images say little about the shape, the mesh can take a wrong form that still matches them.
+          The paper also lists higher memory use than the baselines, artifacts on strongly specular surfaces and the restriction to a region of interest in unbounded scenes.
+        </p>
+        <div class="failure-case" id="case-bread">
+          <h3>BlendedMVS Bread · Surfaces without texture</h3>
+          <div class="failure-pair">
+            <figure><img src="static/failures/bread-input.webp" width="900" height="672" loading="lazy" alt="Input image of a loaf of bread on a plain white board"><figcaption>Input image</figcaption></figure>
+            <figure><img src="static/failures/bread-mesh.webp" width="900" height="672" loading="lazy" alt="ADELE mesh of the same view, with a deep rectangular pit cut into the board behind the loaf"><figcaption>ADELE mesh</figcaption></figure>
+          </div>
+          <p class="failure-note">The white board has no texture, so a pit behind the loaf renders the same as the flat board and the images cannot rule it out.</p>
+        </div>
+        <div class="failure-case" id="case-dtu24">
+          <h3>DTU scan 24 · Regions seen by few cameras</h3>
+          <div class="failure-pair">
+            <figure><img src="static/failures/dtu24-input.webp" width="900" height="900" loading="lazy" alt="Input image of the narrow courtyard between two wings of the model house"><figcaption>Input image</figcaption></figure>
+            <figure><img src="static/failures/dtu24-mesh.webp" width="900" height="900" loading="lazy" alt="ADELE mesh of the same view, where the lower courtyard wall is lumpy and its windows are missing"><figcaption>ADELE mesh</figcaption></figure>
+          </div>
+          <p class="failure-note">The lower courtyard wall is hidden from most cameras by the building wings, so its windows turn into lumps.</p>
+        </div>
+      </div>
     </section>
   </main>
 
