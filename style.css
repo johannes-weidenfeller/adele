@@ -616,15 +616,14 @@ h3.subhead {
   text-transform: uppercase;
 }
 .results-table .is-ours th { font-weight: 750; color: var(--accent); }
-.results-table .is-ours td { font-weight: 650; }
 /* place colors read from the paper tables */
 .rank-1, .rank-2, .rank-3 { color: #24272c; }
-.rank-1 { background: #ffb2b2; }
-.rank-2 { background: #ffcc99; }
-.rank-3 { background: #fffa99; }
+.rank-1 { background: #ffdada; }
+.rank-2 { background: #ffe8d1; }
+.rank-3 { background: #fffbd1; }
 .table-legend { margin-top: .5rem !important; color: var(--muted); font-size: .8rem; text-align: center; }
 .table-legend span { padding: 0 .3rem; border-radius: .2rem; color: #24272c; }
-.results-table .mean { border-left: 1px solid var(--line); font-weight: 650; }
+.results-table .mean { border-left: 1px solid var(--line); }
 .table-note { margin-top: .5rem !important; color: var(--muted); font-size: .82rem; text-align: center; text-wrap: balance; }
 
 /* ---------- citation + footer ---------- */
