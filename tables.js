@@ -29,7 +29,7 @@
           ['ADELE (ours)', '0.41 0.54 0.28 0.32 0.93 0.58 0.50 1.16 0.71 0.58 0.37 0.59 0.33 0.32 0.33 0.53', true],
         ]],
       ],
-      note: 'Chamfer distance in mm on 15 DTU scans (lower is better). Our meshes keep only triangles seen by at least two input views (see the paper for the DTU evaluation bias).',
+      note: 'Chamfer distance in mm on 15 DTU scans (lower is better).',
     },
     bmvs: {
       columns: ['Basketball', 'Bear', 'Bread', 'Camera', 'Clock', 'Cow', 'Dog', 'Doll', 'Dragon', 'Durian', 'Fountain', 'Gundam', 'House', 'Jade', 'Man', 'Monster', 'Sculpture', 'Stone', 'Mean'],
