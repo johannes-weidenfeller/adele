@@ -67,7 +67,7 @@
           ['ADELE (ours)', '0.958 0.916 0.946 0.964 0.953 0.865 0.948 0.801 0.919', true],
         ]],
       ],
-      note: 'PSNR and SSIM of the extracted meshes rendered with per-vertex diffuse albedo, not of each method\'s native renderer.',
+      note: 'We report PSNR and SSIM for renderings of the extracted meshes with their per-vertex diffuse albedo. These values measure the meshes themselves and not the native renderer of each method, such as Gaussian splatting or volume rendering.',
     },
     ablation: {
       columns: ['DTU', 'BlendedMVS'],
