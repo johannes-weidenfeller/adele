@@ -142,9 +142,10 @@
     if (key === 'ablation') {
       const fig = document.createElement('figure');
       fig.className = 'ablation-figure';
-      fig.innerHTML = '<a href="static/images/ablations.webp"><img src="static/images/ablations.webp" width="2400" height="952" loading="lazy" decoding="async"'
+      fig.innerHTML = '<a href="static/images/ablations.webp"><img src="static/images/ablations.webp" width="2400" height="878" loading="lazy" decoding="async"'
         + ' alt="Normal maps of four scenes. Top row: full ADELE. Bottom row: without mesh-based optimization, without hybrid training, without densification and without mesh offset rendering."></a>'
-        + '<figcaption>Top row: full model. Bottom row: the ablation variants named below each column, on DTU and BlendedMVS scenes.</figcaption>';
+        + '<div class="ablation-labels" aria-hidden="true"><span>No mesh-based optimization</span><span>No hybrid training</span><span>No densification</span><span>No mesh offset rendering</span></div>'
+        + '<figcaption>Top row: full model. Bottom row: the variant named below each column, on DTU and BlendedMVS scenes.</figcaption>';
       host.append(fig);
     }
   }

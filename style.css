@@ -870,3 +870,14 @@ h3.subhead {
 .ablation-figure { margin: 1.25rem auto 0; max-width: 60rem; }
 .ablation-figure img { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .ablation-figure figcaption { margin-top: .45rem; color: var(--muted); font-size: .85rem; text-align: center; text-wrap: balance; }
+.ablation-labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .35rem;
+  color: var(--text);
+  font-size: .85rem;
+  font-weight: 600;
+  text-align: center;
+  text-wrap: balance;
+}
