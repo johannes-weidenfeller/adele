@@ -854,9 +854,10 @@ h3.subhead {
 .rf-cam { fill: none; stroke: var(--text); stroke-width: 4; stroke-linejoin: round; }
 .rf-pt { fill: var(--bg); stroke: var(--fig-curve); stroke-width: 3; }
 .rf-raypt { fill: var(--bg); stroke: var(--text); stroke-width: 2.8; }
-.rf-solid { fill: var(--fig-solid); }
-.rf-surface { fill: none; stroke: var(--fig-surface); stroke-width: 2; stroke-linejoin: round; }
-.rf-vert { fill: var(--fig-surface); }
+.rf-patch { fill: var(--fig-solid); fill-opacity: .9; }
+.rf-patch-shade { fill: var(--fig-surface); }
+.rf-patch-grid { fill: none; stroke: var(--fig-surface); stroke-width: .7; stroke-opacity: .75; stroke-dasharray: 1.6 1.4; }
+.rf-patch-edge { fill: none; stroke: var(--fig-surface); stroke-width: 1.6; stroke-linejoin: round; }
 
 /* white figures (paper figures, method diagram, schedule plot) sit on a white card
    in the dark theme; --card is transparent in the light theme */

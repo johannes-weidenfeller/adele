@@ -20,13 +20,58 @@
 
   const f = v => (Math.round(v * 10) / 10).toString();
 
-  // Outline of the object (cross-section) as mesh vertices, top edge right to left, then
-  // down through P0 and off the bottom. Straight edges between them read as a triangle mesh.
-  const surface = [
-    [640, 322], [600, 318], [560, 316], [520, 318], [480, 322], [440, 327], [400, 331], [364, 335],
-    [334, 342], [312, 355], [301, 374], [303, 398], [P0.x, P0.y], [327, 450], [324, 477],
-    [315, 503], [319, 528], [333, 552], [340, 600],
-  ];
+  // Mesh surface as a curved sheet (paper Fig. 10): a wavy patch standing across the ray,
+  // seen slightly from the side. patchXY(u, v) maps sheet coordinates u (across, 0..1) and
+  // v (down, 0..1) to the screen; the point (UC, VC) is pinned to P0 so the ray pierces the
+  // sheet exactly where the opacity curve passes 0.5.
+  const NU = 9, NV = 14, UC = 0.42, VC = 0.5;
+  function rawXY(u, v) {
+    const s = u - 0.5;
+    const half = 56 - 16 * v;                                  // narrower towards the bottom
+    const cx = 12 * Math.sin(Math.PI * (1.7 * v - 0.25));      // S-shaped spine
+    const fold = 0.22 * Math.sin(2 * Math.PI * (1.1 * s) + 2.6 * v + 0.4);   // ripple across
+    const x = cx + half * (2 * s + fold);
+    const y = 148 * v + 34 * s + 16 * Math.sin(Math.PI * u) * (1 - v) * (v < 0.15 ? 1 - v / 0.15 : 0)
+      - 10 * Math.cos(Math.PI * s);                           // top edge bows upwards
+    return [x, y];
+  }
+  const C0 = rawXY(UC, VC);
+  const patchXY = (u, v) => { const p = rawXY(u, v); return [p[0] - C0[0] + P0.x, p[1] - C0[1] + P0.y]; };
+  // shading: compressed columns (sheet turning away) are darker
+  function shade(u, v) {
+    const e = 1e-3, a = patchXY(u - e, v), b = patchXY(u + e, v);
+    const stretch = Math.hypot(b[0] - a[0], b[1] - a[1]) / (2 * e) / (2 * (56 - 16 * v));
+    return Math.max(0, Math.min(1, 1.15 - stretch));
+  }
+  function patchSVG() {
+    const o = [];
+    const P = (u, v) => { const p = patchXY(u, v); return f(p[0]) + ' ' + f(p[1]); };
+    // silhouette
+    const out = [];
+    for (let i = 0; i <= 24; i++) out.push(P(i / 24, 0));
+    for (let j = 1; j <= 24; j++) out.push(P(1, j / 24));
+    for (let i = 23; i >= 0; i--) out.push(P(i / 24, 1));
+    for (let j = 23; j > 0; j--) out.push(P(0, j / 24));
+    const sil = 'M' + out.join('L') + 'Z';
+    o.push(`<path class="rf-patch" d="${sil}"/>`);
+    // shading strips
+    const SU = 24, SV = 28;
+    for (let i = 0; i < SU; i++) for (let j = 0; j < SV; j++) {
+      const a = shade((i + 0.5) / SU, (j + 0.5) / SV);
+      if (a < 0.03) continue;
+      const u0 = i / SU, u1 = (i + 1) / SU, v0 = j / SV, v1 = (j + 1) / SV;
+      o.push(`<path class="rf-patch-shade" fill-opacity="${(0.6 * a).toFixed(2)}" d="M${P(u0, v0)}L${P(u1, v0)}L${P(u1, v1)}L${P(u0, v1)}Z"/>`);
+    }
+    // triangle-mesh grid: rows, columns and one diagonal per cell
+    const lines = [];
+    const poly = pts => 'M' + pts.join('L');
+    for (let j = 1; j < NV; j++) { const pts = []; for (let k = 0; k <= 24; k++) pts.push(P(k / 24, j / NV)); lines.push(poly(pts)); }
+    for (let i = 1; i < NU; i++) { const pts = []; for (let k = 0; k <= 28; k++) pts.push(P(i / NU, k / 28)); lines.push(poly(pts)); }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) lines.push(`M${P(i / NU, j / NV)}L${P((i + 1) / NU, (j + 1) / NV)}`);
+    o.push(`<path class="rf-patch-grid" d="${lines.join('')}"/>`);
+    o.push(`<path class="rf-patch-edge" d="${sil}"/>`);
+    return o.join('\n');
+  }
 
   function buildSVG(opts) {
     const w = opts.width, n = opts.n;
@@ -40,14 +85,6 @@
       stops.push(`<stop offset="${(i / 40).toFixed(3)}" stop-opacity="${(0.55 * psi(t, w)).toFixed(3)}"/>`);
     }
     o.push(`<defs><linearGradient id="rf-band" gradientUnits="userSpaceOnUse" x1="${RAY.x0}" y1="${RAY.y0}" x2="${RAY.x1}" y2="${RAY.y1}">${stops.join('')}</linearGradient></defs>`);
-
-    // object: filled cross-section with a triangulated-looking outline
-    const fill = 'M' + surface.map(p => f(p[0]) + ' ' + f(p[1])).join(' L') + ' L640 600 Z';
-    o.push(`<path class="rf-solid" d="${fill}"/>`);
-    o.push(`<polyline class="rf-surface" points="${surface.map(p => f(p[0]) + ',' + f(p[1])).join(' ')}"/>`);
-    for (const p of surface) {
-      if (p[0] < VB.w && p[1] < VB.h) o.push(`<circle class="rf-vert" cx="${f(p[0])}" cy="${f(p[1])}" r="2.6"/>`);
-    }
 
     // axes
     o.push(`<path class="rf-axis" d="M${X0} ${Y0 + 1}V${YTOP - 30}M${X0 - 1} ${Y0}H${X1 + 8}"/>`);
@@ -79,16 +116,18 @@
     o.push(`<text class="rf-label rf-muted rf-small rf-halo" x="${X1 + 18}" y="${Y0 + 30}" text-anchor="end">depth along the ray</text>`);
     o.push(`<text class="rf-label rf-muted rf-small rf-halo" x="${f(P0.x)}" y="${Y0 + 30}" text-anchor="middle">surface</text>`);
 
-    // camera ray with its opacity band, camera icon
-    o.push(`<path class="rf-band" stroke="url(#rf-band)" d="M${f(P0.x - 160)} ${f(ry(P0.x - 160))}L${RAY.x1 - 14} ${f(ry(RAY.x1 - 14))}"/>`);
-    o.push(`<path class="rf-ray" d="M${RAY.x0} ${RAY.y0}L${RAY.x1 - 10} ${f(ry(RAY.x1 - 10))}"/>`);
+    // camera ray: the part behind the sheet (from the crossing on) is drawn first, then the
+    // sheet, then the part in front of it (camera to crossing)
+    o.push(`<path class="rf-band" stroke="url(#rf-band)" d="M${f(P0.x)} ${f(P0.y)}L${RAY.x1 - 14} ${f(ry(RAY.x1 - 14))}"/>`);
+    o.push(`<path class="rf-ray" d="M${f(P0.x)} ${f(P0.y)}L${RAY.x1 - 10} ${f(ry(RAY.x1 - 10))}"/>`);
+    o.push(patchSVG());
+    o.push(`<path class="rf-band" stroke="url(#rf-band)" d="M${f(P0.x - 160)} ${f(ry(P0.x - 160))}L${f(P0.x)} ${f(P0.y)}"/>`);
+    o.push(`<path class="rf-ray" d="M${RAY.x0} ${RAY.y0}L${f(P0.x)} ${f(P0.y)}"/>`);
     const ang = Math.atan(slope) * 180 / Math.PI;
     o.push(`<path class="rf-arrowhead" transform="translate(${RAY.x1 + 8} ${f(ry(RAY.x1 + 8))}) rotate(${f(ang)})" d="M0 0l-18 -8v16z"/>`);
     o.push(`<g class="rf-cam" transform="translate(52 ${f(ry(52))}) rotate(${f(ang)})"><rect x="-44" y="-17" width="42" height="34" rx="7"/><path d="M-2 -6L18 -17V17L-2 6z"/></g>`);
-    o.push(`<text class="rf-label rf-halo-solid" x="${RAY.x1}" y="${f(ry(RAY.x1) + 40)}" text-anchor="end">Camera ray</text>`);
-    o.push(`<text class="rf-label rf-muted rf-small rf-halo" x="214" y="${f(ry(214) + 32)}" text-anchor="middle">SDF &gt; 0</text>`);
-    o.push(`<text class="rf-label rf-muted rf-small rf-halo-solid" x="360" y="512">SDF &lt; 0</text>`);
-    o.push(`<text class="rf-label rf-small rf-halo-solid" x="560" y="350" text-anchor="end">Mesh surface</text>`);
+    o.push(`<text class="rf-label rf-halo" x="${RAY.x1}" y="${f(ry(RAY.x1) + 40)}" text-anchor="end">Camera ray</text>`);
+    o.push(`<text class="rf-label rf-small rf-halo" x="${f(P0.x + 50)}" y="${f(P0.y + 78)}">Mesh surface</text>`);
 
     // sample points on the curve and on the ray
     for (const s of samples) {
