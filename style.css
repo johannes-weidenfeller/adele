@@ -811,18 +811,31 @@ h3.subhead {
 .ray-n .segmented button { min-width: 2.1rem; padding-inline: .55rem; }
 .offset-figures {
   display: grid;
-  grid-template-columns: minmax(0, 30rem) minmax(0, 13rem);
-  justify-content: center;
-  align-items: start;
-  gap: 2.5rem;
+  /* column widths in the ratio that gives both visuals the same height (ray svg 600x540, alignment image 639x1500) */
+  grid-template-columns: 30fr 11.5fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 2.5rem;
+  max-width: 44rem;
+  margin-inline: auto;
 }
-.offset-figures .ray-figure { margin: 0; }
-.alignment-figure { margin: 0; }
+.offset-figures > figure {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  margin: 0;
+  min-width: 0;
+}
+.offset-figures .ray-canvas { grid-row: 1; }
+.offset-figures .ray-controls { grid-row: 2; }
+.offset-figures figcaption { grid-row: 3; align-self: start; }
+.alignment-card { grid-row: 1; align-self: start; }
 .alignment-card img { display: block; width: 100%; height: auto; }
 @media (max-width: 46rem) {
-  .offset-figures { grid-template-columns: minmax(0, 30rem); }
-  .alignment-figure { max-width: 13rem; margin-inline: auto; }
+  .offset-figures { grid-template-columns: minmax(0, 30rem); justify-content: center; }
+  .offset-figures > figure { display: block; grid-row: auto; }
+  .alignment-figure { max-width: 13rem; margin: 2rem auto 0 !important; }
 }
+
 
 .rf-label { fill: var(--text); font: 19px system-ui, -apple-system, "Segoe UI", sans-serif; }
 .rf-small { font-size: 16px; }
