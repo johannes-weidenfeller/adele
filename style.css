@@ -881,3 +881,4 @@ h3.subhead {
   text-align: center;
   text-wrap: balance;
 }
+.failure-lead { margin: 0 0 .75rem; color: var(--text); font-size: .95rem; }
