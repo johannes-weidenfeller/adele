@@ -124,9 +124,9 @@
         A tetrahedral grid extracts the mesh from this field with Marching Tetrahedra. We optimize its vertex positions freely.
         At set iterations, we prune vertices where little detail is needed and insert new ones where the reconstruction needs more.
         A Delaunay triangulation then rebuilds the grid, which keeps every tetrahedron valid as the vertices move.
-        We render the mesh with differentiable rasterization, and depth-offset sampling shades a few samples around each surface point, which reduces geometric artifacts.
+        The mesh is rendered with differentiable rasterization, and depth-offset sampling shades a few samples around each surface point, which reduces geometric artifacts.
         Early in training, a volumetric rendering branch (dashed blue) adds supervision that stabilizes the optimization.
-        We train the full representation end to end with an L1 loss on the rendered images.
+        The full representation is trained end to end with an L1 loss on the rendered images.
       </p>
       <figure>
         <div class="method-diagram" role="group" aria-label="Explore the stages of the ADELE method">
