@@ -809,7 +809,20 @@ h3.subhead {
 .ray-controls label input { width: 9rem; flex: none; }
 .ray-n .segmented { margin: 0; flex-wrap: nowrap; }
 .ray-n .segmented button { min-width: 2.1rem; padding-inline: .55rem; }
-.alignment-figure { max-width: 44rem; margin: 2.25rem auto 0; }
+.offset-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) minmax(0, 13rem);
+  justify-content: center;
+  align-items: start;
+  gap: 2.5rem;
+}
+.offset-figures .ray-figure { margin: 0; }
+.alignment-figure { margin: 0; }
+.alignment-card img { display: block; width: 100%; height: auto; }
+@media (max-width: 46rem) {
+  .offset-figures { grid-template-columns: minmax(0, 30rem); }
+  .alignment-figure { max-width: 13rem; margin-inline: auto; }
+}
 
 .rf-label { fill: var(--text); font: 19px system-ui, -apple-system, "Segoe UI", sans-serif; }
 .rf-small { font-size: 16px; }

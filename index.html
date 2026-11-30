@@ -195,6 +195,7 @@
               With more samples, the image-loss gradients on the mesh point more along the viewing direction. This lets the surface move along the ray, which corrects convex artifacts and recovers concave structures.
             </p>
           </div>
+          <div class="offset-figures">
           <figure class="ray-figure" id="ray-figure">
             <div class="ray-canvas">
               <img src="static/components/offset-ray.webp" width="1522" height="1500" loading="lazy" decoding="async"
@@ -211,15 +212,16 @@
                 </div>
               </div>
             </div>
-            <figcaption>Samples along one camera ray. Near the mesh, the SDF is treated as a plane, and the opacity rises along the ray as a sigmoid of the signed distance to the surface. The samples sit at equal steps in opacity, found by inverting this curve, so they cluster around the surface and are blended with equal weights. The width of the sigmoid is learned during training. One sample is plain rasterization.</figcaption>
+            <figcaption>Samples along a camera ray sit at equal steps of a sigmoid opacity around the surface. The learned width sets their spread. One sample is plain rasterization.</figcaption>
           </figure>
           <figure class="alignment-figure">
             <div class="alignment-card">
-              <img src="static/components/offset-alignment.webp" width="1600" height="478" loading="lazy" decoding="async"
+              <img src="static/components/offset-alignment-vertical.webp" width="639" height="1500" loading="lazy" decoding="async"
                    alt="Three renderings of a house colored by gradient alignment for one, three and five samples, with mean alignment rising from 0.40 to 0.47 to 0.54, next to a color bar from 0 to 1.">
             </div>
-            <figcaption>Alignment between the image-loss gradient on the mesh and the viewing direction for N = 1, 3 and 5 samples. Red is aligned, blue is perpendicular, and r̄ is the mean. More samples move the surface more along the ray, which corrects convex artifacts and recovers concave structures.</figcaption>
+            <figcaption>Gradient alignment with the viewing direction for N = 1, 3, 5 samples. Red is aligned, r̄ is the mean.</figcaption>
           </figure>
+          </div>
         </div>
       </div>
     </section>
