@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-durian",
+ "dataset": "bmvs",
+ "scene": "durian",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-durian/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2308955,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/durian/tsdf_fusion_post.ply",
+   "triangles": 6532701,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/durian/mesh_integration_sdf.ply",
+   "triangles": 7709334,
+   "colored": true
+  }
+ },
+ "up": [
+  0.577928233915155,
+  -0.4358200663976658,
+  0.6899708879140072
+ ],
+ "up_source": "ground plane (0.08 of vertices)",
+ "views": [
+  {
+   "id": "v6",
+   "camera": 6,
+   "w": 1000,
+   "h": 904,
+   "roll_deg": -25.5,
+   "gt_iou": 0.661,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v89",
+   "camera": 89,
+   "w": 1000,
+   "h": 850,
+   "roll_deg": 15.4,
+   "gt_iou": 0.702,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v9",
+   "camera": 9,
+   "w": 1000,
+   "h": 948,
+   "roll_deg": -34.4,
+   "gt_iou": 0.632,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

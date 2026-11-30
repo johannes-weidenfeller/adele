@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-jade",
+ "dataset": "bmvs",
+ "scene": "jade",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-jade/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2626512,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/jade/tsdf_fusion_post.ply",
+   "triangles": 8572933,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/jade/mesh_integration_sdf.ply",
+   "triangles": 3168591,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.006325525959059833,
+  -0.9999797903058748,
+  0.0006377312600265004
+ ],
+ "up_source": "cameras (1.00 level)",
+ "views": [
+  {
+   "id": "v46",
+   "camera": 46,
+   "w": 828,
+   "h": 1000,
+   "roll_deg": 0.5,
+   "gt_iou": 0.991,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v6",
+   "camera": 6,
+   "w": 1000,
+   "h": 973,
+   "roll_deg": 0.5,
+   "gt_iou": 0.993,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v42",
+   "camera": 42,
+   "w": 1000,
+   "h": 960,
+   "roll_deg": 1.2,
+   "gt_iou": 0.992,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

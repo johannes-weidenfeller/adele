@@ -1,0 +1,65 @@
+{
+ "id": "nerf-ficus",
+ "dataset": "nerf",
+ "scene": "ficus",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-ficus/final_method_blender/save/final_mesh.ply",
+   "triangles": 2544526,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/ficus/tsdf_fusion_post.ply",
+   "triangles": 4655381,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/ficus/mesh_integration_sdf.ply",
+   "triangles": 707578,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v157",
+   "camera": 157,
+   "w": 700,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.948,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v8",
+   "camera": 8,
+   "w": 677,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.94,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v181",
+   "camera": 181,
+   "w": 818,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.95,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

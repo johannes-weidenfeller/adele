@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-basketball",
+ "dataset": "bmvs",
+ "scene": "basketball",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-basketball/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2098370,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/basketball/tsdf_fusion_post.ply",
+   "triangles": 1077573,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/basketball/mesh_integration_sdf.ply",
+   "triangles": 8930677,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.02420228390205421,
+  -0.9996137988039037,
+  0.013656598945311604
+ ],
+ "up_source": "ground plane (0.39 of vertices)",
+ "views": [
+  {
+   "id": "v47",
+   "camera": 47,
+   "w": 1000,
+   "h": 950,
+   "roll_deg": -102.7,
+   "gt_iou": 0.868,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v32",
+   "camera": 32,
+   "w": 1000,
+   "h": 913,
+   "roll_deg": -74.3,
+   "gt_iou": 0.77,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v27",
+   "camera": 27,
+   "w": 988,
+   "h": 1000,
+   "roll_deg": -92.3,
+   "gt_iou": 0.942,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-dragon",
+ "dataset": "bmvs",
+ "scene": "dragon",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-dragon/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 1262036,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/dragon/tsdf_fusion_post.ply",
+   "triangles": 669994,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/dragon/mesh_integration_sdf.ply",
+   "triangles": 5818879,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0212,
+  -0.9969,
+  0.0764
+ ],
+ "up_source": "manual",
+ "views": [
+  {
+   "id": "v6",
+   "camera": 6,
+   "w": 693,
+   "h": 1000,
+   "roll_deg": 95.0,
+   "gt_iou": 0.951,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v5",
+   "camera": 5,
+   "w": 626,
+   "h": 1000,
+   "roll_deg": 87.3,
+   "gt_iou": 0.949,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v88",
+   "camera": 88,
+   "w": 557,
+   "h": 1000,
+   "roll_deg": 90.3,
+   "gt_iou": 0.986,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

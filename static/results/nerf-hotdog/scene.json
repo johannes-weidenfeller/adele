@@ -1,0 +1,65 @@
+{
+ "id": "nerf-hotdog",
+ "dataset": "nerf",
+ "scene": "hotdog",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-hotdog/final_method_blender/save/final_mesh.ply",
+   "triangles": 1923446,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/hotdog/tsdf_fusion_post.ply",
+   "triangles": 4825163,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/hotdog/mesh_integration_sdf.ply",
+   "triangles": 838723,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v157",
+   "camera": 157,
+   "w": 1000,
+   "h": 627,
+   "roll_deg": 0.0,
+   "gt_iou": 0.997,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v8",
+   "camera": 8,
+   "w": 1000,
+   "h": 764,
+   "roll_deg": 0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v181",
+   "camera": 181,
+   "w": 1000,
+   "h": 732,
+   "roll_deg": 0.0,
+   "gt_iou": 0.997,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

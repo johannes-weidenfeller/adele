@@ -1,0 +1,65 @@
+{
+ "id": "nerf-ship",
+ "dataset": "nerf",
+ "scene": "ship",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-ship/final_method_blender/save/final_mesh.ply",
+   "triangles": 2196220,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/ship/tsdf_fusion_post.ply",
+   "triangles": 8943962,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/ship/mesh_integration_sdf.ply",
+   "triangles": 1223659,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v162",
+   "camera": 162,
+   "w": 1000,
+   "h": 835,
+   "roll_deg": -0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v13",
+   "camera": 13,
+   "w": 1000,
+   "h": 823,
+   "roll_deg": 0.0,
+   "gt_iou": 0.999,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v38",
+   "camera": 38,
+   "w": 1000,
+   "h": 816,
+   "roll_deg": 0.0,
+   "gt_iou": 0.999,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

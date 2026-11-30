@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-bear",
+ "dataset": "bmvs",
+ "scene": "bear",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-bear/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2056776,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/bear/tsdf_fusion_post.ply",
+   "triangles": 1352954,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/bear/mesh_integration_sdf.ply",
+   "triangles": 8942861,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.08890473322595396,
+  0.03829767499011858,
+  -0.9953035901172934
+ ],
+ "up_source": "ground plane (0.60 of vertices)",
+ "views": [
+  {
+   "id": "v79",
+   "camera": 79,
+   "w": 929,
+   "h": 1000,
+   "roll_deg": -83.6,
+   "gt_iou": 0.912,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v38",
+   "camera": 38,
+   "w": 919,
+   "h": 1000,
+   "roll_deg": -86.4,
+   "gt_iou": 0.915,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v24",
+   "camera": 24,
+   "w": 944,
+   "h": 1000,
+   "roll_deg": -84.6,
+   "gt_iou": 0.919,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

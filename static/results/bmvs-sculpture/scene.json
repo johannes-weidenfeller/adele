@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-sculpture",
+ "dataset": "bmvs",
+ "scene": "sculpture",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-sculpture/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2162753,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/sculpture/tsdf_fusion_post.ply",
+   "triangles": 2916994,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/sculpture/mesh_integration_sdf.ply",
+   "triangles": 1949253,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.06287331324137352,
+  0.9966341206390437,
+  0.05260585575857798
+ ],
+ "up_source": "cameras (1.00 level)",
+ "views": [
+  {
+   "id": "v66",
+   "camera": 66,
+   "w": 714,
+   "h": 1000,
+   "roll_deg": 6.0,
+   "gt_iou": 0.951,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v22",
+   "camera": 22,
+   "w": 778,
+   "h": 1000,
+   "roll_deg": -1.0,
+   "gt_iou": 0.975,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v17",
+   "camera": 17,
+   "w": 576,
+   "h": 1000,
+   "roll_deg": -3.5,
+   "gt_iou": 0.932,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

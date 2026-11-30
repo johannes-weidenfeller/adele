@@ -1,0 +1,65 @@
+{
+ "id": "nerf-materials",
+ "dataset": "nerf",
+ "scene": "materials",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-materials/final_method_blender/save/final_mesh.ply",
+   "triangles": 2093730,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/materials/tsdf_fusion_post.ply",
+   "triangles": 756969,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/materials/mesh_integration_sdf.ply",
+   "triangles": 1101294,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v157",
+   "camera": 157,
+   "w": 1000,
+   "h": 643,
+   "roll_deg": 0.0,
+   "gt_iou": 0.982,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v8",
+   "camera": 8,
+   "w": 1000,
+   "h": 818,
+   "roll_deg": 0.0,
+   "gt_iou": 0.98,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v181",
+   "camera": 181,
+   "w": 1000,
+   "h": 876,
+   "roll_deg": 0.0,
+   "gt_iou": 0.985,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

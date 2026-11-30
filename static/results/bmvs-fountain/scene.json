@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-fountain",
+ "dataset": "bmvs",
+ "scene": "fountain",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-fountain/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2169459,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/fountain/tsdf_fusion_post.ply",
+   "triangles": 1293944,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/fountain/mesh_integration_sdf.ply",
+   "triangles": 6770658,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0012,
+  0.999,
+  -0.0437
+ ],
+ "up_source": "manual",
+ "views": [
+  {
+   "id": "v61",
+   "camera": 61,
+   "w": 755,
+   "h": 1000,
+   "roll_deg": 89.3,
+   "gt_iou": 0.976,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v15",
+   "camera": 15,
+   "w": 764,
+   "h": 1000,
+   "roll_deg": 88.1,
+   "gt_iou": 0.951,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v37",
+   "camera": 37,
+   "w": 764,
+   "h": 1000,
+   "roll_deg": 91.8,
+   "gt_iou": 0.957,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

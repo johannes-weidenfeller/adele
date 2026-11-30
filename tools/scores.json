@@ -1,0 +1,186 @@
+{
+ "metrics": {
+  "dtu": {
+   "name": "Chamfer distance",
+   "unit": "mm",
+   "better": "lower",
+   "source": "paper Table 1"
+  },
+  "bmvs": {
+   "name": "Chamfer distance",
+   "unit": "mm",
+   "better": "lower",
+   "source": "paper Table 2"
+  },
+  "nerf": {
+   "name": "PSNR of the mesh with per-vertex diffuse albedo",
+   "unit": "dB",
+   "better": "higher",
+   "source": "paper Table 3 (extracted-mesh rendering)"
+  }
+ },
+ "scores": {
+  "dtu": {
+   "ours": {
+    "24": 0.41,
+    "37": 0.54,
+    "40": 0.28,
+    "55": 0.32,
+    "63": 0.93,
+    "65": 0.58,
+    "69": 0.5,
+    "83": 1.16,
+    "97": 0.71,
+    "105": 0.58,
+    "106": 0.37,
+    "110": 0.59,
+    "114": 0.33,
+    "118": 0.32,
+    "122": 0.33
+   },
+   "pgsr": {
+    "24": 0.34,
+    "37": 0.58,
+    "40": 0.29,
+    "55": 0.29,
+    "63": 0.78,
+    "65": 0.58,
+    "69": 0.54,
+    "83": 1.01,
+    "97": 0.73,
+    "105": 0.51,
+    "106": 0.49,
+    "110": 0.69,
+    "114": 0.31,
+    "118": 0.37,
+    "122": 0.38
+   },
+   "milo": {
+    "24": 0.43,
+    "37": 0.74,
+    "40": 0.34,
+    "55": 0.37,
+    "63": 0.8,
+    "65": 0.74,
+    "69": 0.7,
+    "83": 1.21,
+    "97": 1.22,
+    "105": 0.66,
+    "106": 0.62,
+    "110": 0.8,
+    "114": 0.37,
+    "118": 0.76,
+    "122": 0.48
+   },
+   "meshsplatting": {
+    "24": 1.423,
+    "37": 1.351,
+    "55": 1.553,
+    "63": 2.254,
+    "65": 2.011,
+    "69": 1.979,
+    "97": 1.872
+   }
+  },
+  "bmvs": {
+   "ours": {
+    "basketball": 0.91,
+    "bear": 1.14,
+    "bread": 0.95,
+    "camera": 1.19,
+    "clock": 2.6,
+    "cow": 1.23,
+    "dog": 1.73,
+    "doll": 1.44,
+    "dragon": 1.38,
+    "durian": 2.19,
+    "fountain": 1.71,
+    "gundam": 0.68,
+    "house": 1.7,
+    "jade": 2.85,
+    "man": 1.35,
+    "monster": 0.92,
+    "sculpture": 1.27,
+    "stone": 1.28
+   },
+   "pgsr": {
+    "basketball": 0.92,
+    "bear": 1.05,
+    "bread": 0.74,
+    "camera": 1.51,
+    "clock": 1.64,
+    "cow": 1.09,
+    "dog": 1.35,
+    "doll": 1.33,
+    "dragon": 1.51,
+    "durian": 1.63,
+    "fountain": 1.5,
+    "gundam": 0.92,
+    "house": 1.18,
+    "jade": 3.01,
+    "man": 1.17,
+    "monster": 0.97,
+    "sculpture": 1.25,
+    "stone": 1.08
+   },
+   "milo": {
+    "basketball": 0.83,
+    "bear": 0.95,
+    "bread": 1.46,
+    "camera": 1.01,
+    "clock": 2.03,
+    "cow": 1.38,
+    "dog": 2.23,
+    "doll": 1.42,
+    "dragon": 1.36,
+    "durian": 1.35,
+    "fountain": 2.47,
+    "gundam": 0.79,
+    "house": 1.45,
+    "jade": 3.02,
+    "man": 2.9,
+    "monster": 1.13,
+    "sculpture": 2.31,
+    "stone": 1.09
+   }
+  },
+  "nerf": {
+   "ours": {
+    "chair": 28.61,
+    "drums": 23.14,
+    "ficus": 27.05,
+    "hotdog": 30.64,
+    "lego": 29.7,
+    "materials": 22.2,
+    "mic": 26.91,
+    "ship": 23.49
+   },
+   "pgsr": {
+    "chair": 27.12,
+    "drums": 16.4,
+    "ficus": 22.13,
+    "hotdog": 29.6,
+    "lego": 27.41,
+    "materials": 14.86,
+    "mic": 24.95,
+    "ship": 24.69
+   },
+   "milo": {
+    "chair": 24.28,
+    "drums": 21.74,
+    "ficus": 24.39,
+    "hotdog": 28.56,
+    "lego": 24.98,
+    "materials": 22.0,
+    "mic": 24.8,
+    "ship": 24.67
+   }
+  }
+ },
+ "notes": {
+  "dtu": {
+   "meshsplatting": "own run, Chamfer from its eval file (not in paper Table 1)"
+  }
+ },
+ "_provenance": "Per-scene numbers transcribed from the ADELE paper (arXiv 2609.06723) Tables 1-3. MeshSplatting DTU: vlg-atlas MeshSplatting/SUMMARY_dtu.txt (mask_cull, the meshes shown on the page)."
+}

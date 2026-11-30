@@ -1,0 +1,65 @@
+{
+ "id": "nerf-chair",
+ "dataset": "nerf",
+ "scene": "chair",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-chair/final_method_blender/save/final_mesh.ply",
+   "triangles": 2145400,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/chair/tsdf_fusion_post.ply",
+   "triangles": 4297556,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/chair/mesh_integration_sdf.ply",
+   "triangles": 1116915,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v157",
+   "camera": 157,
+   "w": 628,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.997,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v8",
+   "camera": 8,
+   "w": 996,
+   "h": 993,
+   "roll_deg": 0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v181",
+   "camera": 181,
+   "w": 830,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.996,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

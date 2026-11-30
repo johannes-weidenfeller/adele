@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-monster",
+ "dataset": "bmvs",
+ "scene": "monster",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-monster/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 1709244,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/monster/tsdf_fusion_post.ply",
+   "triangles": 1039482,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/monster/mesh_integration_sdf.ply",
+   "triangles": 3705672,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.7606,
+  -0.3661,
+  -0.5362
+ ],
+ "up_source": "manual",
+ "views": [
+  {
+   "id": "v4",
+   "camera": 4,
+   "w": 1000,
+   "h": 843,
+   "roll_deg": -86.4,
+   "gt_iou": 0.948,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v15",
+   "camera": 15,
+   "w": 868,
+   "h": 1000,
+   "roll_deg": -86.9,
+   "gt_iou": 0.928,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v24",
+   "camera": 24,
+   "w": 913,
+   "h": 1000,
+   "roll_deg": -90.6,
+   "gt_iou": 0.98,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

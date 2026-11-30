@@ -1,0 +1,65 @@
+{
+ "id": "nerf-mic",
+ "dataset": "nerf",
+ "scene": "mic",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-mic/final_method_blender/save/final_mesh.ply",
+   "triangles": 1801250,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/mic/tsdf_fusion_post.ply",
+   "triangles": 1844676,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/mic/mesh_integration_sdf.ply",
+   "triangles": 439356,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v157",
+   "camera": 157,
+   "w": 860,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.988,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v8",
+   "camera": 8,
+   "w": 706,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.987,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v181",
+   "camera": 181,
+   "w": 886,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.977,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

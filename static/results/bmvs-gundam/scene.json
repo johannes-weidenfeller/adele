@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-gundam",
+ "dataset": "bmvs",
+ "scene": "gundam",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-gundam/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 1155080,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/gundam/tsdf_fusion_post.ply",
+   "triangles": 501913,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/gundam/mesh_integration_sdf.ply",
+   "triangles": 7487773,
+   "colored": true
+  }
+ },
+ "up": [
+  0.6224493109661412,
+  -0.6072699998364293,
+  -0.49374082530862234
+ ],
+ "up_source": "cameras (0.99 level)",
+ "views": [
+  {
+   "id": "v2",
+   "camera": 2,
+   "w": 1000,
+   "h": 723,
+   "roll_deg": 0.7,
+   "gt_iou": 0.985,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v4",
+   "camera": 4,
+   "w": 1000,
+   "h": 755,
+   "roll_deg": -0.2,
+   "gt_iou": 0.99,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v13",
+   "camera": 13,
+   "w": 1000,
+   "h": 817,
+   "roll_deg": -0.8,
+   "gt_iou": 0.982,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

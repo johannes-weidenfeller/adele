@@ -1,0 +1,65 @@
+{
+ "id": "nerf-lego",
+ "dataset": "nerf",
+ "scene": "lego",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-lego/final_method_blender/save/final_mesh.ply",
+   "triangles": 3029926,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/nerf_synthetic/lego/tsdf_fusion_post.ply",
+   "triangles": 8836672,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/nerf_synthetic/lego/mesh_integration_sdf.ply",
+   "triangles": 2115773,
+   "colored": true
+  }
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "views": [
+  {
+   "id": "v162",
+   "camera": 162,
+   "w": 1000,
+   "h": 911,
+   "roll_deg": -0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v13",
+   "camera": 13,
+   "w": 938,
+   "h": 1000,
+   "roll_deg": 0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v38",
+   "camera": 38,
+   "w": 1000,
+   "h": 921,
+   "roll_deg": 0.0,
+   "gt_iou": 0.998,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

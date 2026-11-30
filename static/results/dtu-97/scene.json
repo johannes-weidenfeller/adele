@@ -1,0 +1,73 @@
+{
+ "id": "dtu-97",
+ "dataset": "dtu",
+ "scene": "97",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-scan97/final_method/save/final_mesh_filtered_ss2.ply",
+   "triangles": 1031951,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/dtu/dtu_scan97/culled_mesh.ply",
+   "triangles": 709210,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/dtu/scan97/recon_tsdf.ply",
+   "triangles": 682575,
+   "colored": true
+  },
+  "meshsplatting": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/poster_fig/baseline_meshes/meshsplatting/scan97/culled_mesh.ply",
+   "triangles": 111457,
+   "colored": true
+  }
+ },
+ "up": [
+  0.135036460461128,
+  -0.44066891439024514,
+  -0.8874548226452167
+ ],
+ "views": [
+  {
+   "id": "v15",
+   "camera": 15,
+   "w": 1000,
+   "h": 858,
+   "roll_deg": -1.4,
+   "gt_iou": 0.976,
+   "methods": [
+    "pgsr",
+    "milo",
+    "meshsplatting"
+   ]
+  },
+  {
+   "id": "v25",
+   "camera": 25,
+   "w": 1000,
+   "h": 970,
+   "roll_deg": -0.3,
+   "gt_iou": 0.992,
+   "methods": [
+    "pgsr",
+    "milo",
+    "meshsplatting"
+   ]
+  },
+  {
+   "id": "v55",
+   "camera": 55,
+   "w": 984,
+   "h": 964,
+   "roll_deg": 1.3,
+   "gt_iou": 0.989,
+   "methods": [
+    "pgsr",
+    "milo",
+    "meshsplatting"
+   ]
+  }
+ ]
+}

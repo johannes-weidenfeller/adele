@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-dog",
+ "dataset": "bmvs",
+ "scene": "dog",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-dog/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 1931654,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/dog/tsdf_fusion_post.ply",
+   "triangles": 1832959,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/dog/mesh_integration_sdf.ply",
+   "triangles": 10015676,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.002789805514390673,
+  -0.9999915725545567,
+  0.0030119437339793807
+ ],
+ "up_source": "ground plane (0.21 of vertices)",
+ "views": [
+  {
+   "id": "v10",
+   "camera": 10,
+   "w": 767,
+   "h": 1000,
+   "roll_deg": 87.7,
+   "gt_iou": 0.945,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v15",
+   "camera": 15,
+   "w": 768,
+   "h": 1000,
+   "roll_deg": 87.6,
+   "gt_iou": 0.946,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v28",
+   "camera": 28,
+   "w": 797,
+   "h": 1000,
+   "roll_deg": 83.4,
+   "gt_iou": 0.861,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-doll",
+ "dataset": "bmvs",
+ "scene": "doll",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-doll/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2909597,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/doll/tsdf_fusion_post.ply",
+   "triangles": 4661246,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/doll/mesh_integration_sdf.ply",
+   "triangles": 9772567,
+   "colored": true
+  }
+ },
+ "up": [
+  -0.022421606025837745,
+  -0.9996625438492339,
+  0.01311754581088592
+ ],
+ "up_source": "cameras (0.96 level)",
+ "views": [
+  {
+   "id": "v26",
+   "camera": 26,
+   "w": 1000,
+   "h": 755,
+   "roll_deg": -1.2,
+   "gt_iou": 0.964,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v38",
+   "camera": 38,
+   "w": 1000,
+   "h": 750,
+   "roll_deg": -0.4,
+   "gt_iou": 0.983,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v11",
+   "camera": 11,
+   "w": 1000,
+   "h": 733,
+   "roll_deg": 0.6,
+   "gt_iou": 0.977,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}

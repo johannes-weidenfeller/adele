@@ -1,0 +1,66 @@
+{
+ "id": "bmvs-house",
+ "dataset": "bmvs",
+ "scene": "house",
+ "methods": {
+  "ours": {
+   "mesh": "/local/home/weidenfj/reconstruction/instant-nsr-pl/exp2/radtets-house/final_method_bmvs/save/final_mesh.ply",
+   "triangles": 2707172,
+   "colored": true
+  },
+  "pgsr": {
+   "mesh": "/local/home/weidenfj/reconstruction/PGSR_results/bmvs/house/tsdf_fusion_post.ply",
+   "triangles": 2110095,
+   "colored": true
+  },
+  "milo": {
+   "mesh": "/local/home/weidenfj/reconstruction/MILO_results/bmvs/house/mesh_integration_sdf.ply",
+   "triangles": 7345091,
+   "colored": true
+  }
+ },
+ "up": [
+  0.2702078534728404,
+  -0.9622400473119064,
+  0.032890838705943504
+ ],
+ "up_source": "cameras (1.00 level)",
+ "views": [
+  {
+   "id": "v26",
+   "camera": 26,
+   "w": 1000,
+   "h": 725,
+   "roll_deg": 1.0,
+   "gt_iou": 0.975,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v22",
+   "camera": 22,
+   "w": 1000,
+   "h": 737,
+   "roll_deg": 1.2,
+   "gt_iou": 0.973,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  },
+  {
+   "id": "v10",
+   "camera": 10,
+   "w": 1000,
+   "h": 740,
+   "roll_deg": 1.4,
+   "gt_iou": 0.972,
+   "methods": [
+    "pgsr",
+    "milo"
+   ]
+  }
+ ]
+}
