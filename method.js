@@ -38,7 +38,7 @@
     },
     {
       id: 'mlp', title: 'Color MLP', box: [870, 45, 110, 135],
-      description: 'A shallow network predicts a color from the appearance feature, the encoded viewing direction and the surface normal. The sample colors are blended by their opacity weights into the pixel color.',
+      description: 'A shallow network predicts a color for each depth-offset sample from its appearance feature, the encoded viewing direction and the surface normal. These sample colors are blended with the opacity weights from offset sampling into the pixel color.',
     },
     {
       id: 'loss', title: 'Photometric supervision', box: [1030, 55, 170, 262],
