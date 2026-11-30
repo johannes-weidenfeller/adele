@@ -552,6 +552,7 @@ h3.subhead {
 
 .comparison-caption {
   display: grid;
+  margin-inline: auto;
   grid-template-columns: 1fr auto 1fr;
   align-items: start;
   gap: .35rem;

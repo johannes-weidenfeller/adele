@@ -14,6 +14,7 @@
   const modeBox = root.querySelector('#render-mode');
   const modeButtons = [...modeBox.querySelectorAll('button')];
   const stage = root.querySelector('.comparison-stage');
+  const caption = root.querySelector('.comparison-caption');
   const left = stage.querySelector('.comparison-left');
   const right = stage.querySelector('.comparison-right');
   const placeholder = stage.querySelector('.comparison-placeholder');
@@ -130,6 +131,8 @@
     const { view, mode, scene } = state;
     stage.style.aspectRatio = `${view.w} / ${view.h}`;
     stage.style.maxWidth = `calc(75vh * ${view.w / view.h})`;
+    // keep the score caption under the image, not spread over the full figure width
+    caption.style.maxWidth = `max(26rem, calc(75vh * ${view.w / view.h}))`;
     if (!live) return;
     const version = ++generation;
     const s = sources(scene, view, state.method, mode);
