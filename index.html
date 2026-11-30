@@ -294,20 +294,20 @@
            
           </p>
           <div class="failure-case" id="case-bread">
-            <h3>BlendedMVS Bread · Surfaces without texture</h3>
+            <h3>Low-texture regions</h3>
             <div class="failure-pair">
               <figure><img src="static/failures/bread-input.webp" width="900" height="672" loading="lazy" alt="Input image of a loaf of bread on a plain white board"><figcaption>Input image</figcaption></figure>
               <figure><img src="static/failures/bread-mesh.webp" width="900" height="672" loading="lazy" alt="ADELE mesh of the same view, with a deep rectangular pit cut into the board behind the loaf"><figcaption>ADELE mesh</figcaption></figure>
             </div>
-            <p class="failure-note">The white board has no texture, so a pit behind the loaf renders the same as the flat board and the images cannot rule it out.</p>
+            <p class="failure-note">BlendedMVS Bread. The white board has no texture, so a wrong pit behind the loaf still matches the images.</p>
           </div>
           <div class="failure-case" id="case-dtu24">
-            <h3>DTU scan 24 · Few observations</h3>
+            <h3>Few observations</h3>
             <div class="failure-pair">
               <figure><img src="static/failures/dtu24-input.webp" width="900" height="779" loading="lazy" alt="Input image of the model house, with the roof slope behind the stepped brick gable ringed"><figcaption>Input image</figcaption></figure>
               <figure><img src="static/failures/dtu24-mesh.webp" width="900" height="779" loading="lazy" alt="ADELE mesh of the same view, where the roof slope behind the stepped gable is a smooth, wrongly tilted sheet that breaks up where it meets the lower roof"><figcaption>ADELE mesh</figcaption></figure>
             </div>
-            <p class="failure-note">The roof slope behind the stepped gable faces away from most cameras. ADELE flattens it into a smooth, wrongly tilted sheet that breaks up where it meets the lower roof.</p>
+            <p class="failure-note">DTU scan 24. The roof slope behind the gable faces away from most cameras and comes out tilted and broken up.</p>
           </div>
         </details>
       </div>
