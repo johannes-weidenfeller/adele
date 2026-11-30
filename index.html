@@ -121,8 +121,9 @@
       <h2 id="method-title">Method</h2>
       <p class="section-prose">
         ADELE represents geometry as a signed distance field (SDF) encoded in a multi-resolution hash grid.
-        A tetrahedral grid extracts the mesh from this field with Marching Tetrahedra. We optimize its vertex positions freely, and at set iterations we prune and densify the grid where the reconstruction needs more detail.
-        To keep the grid valid, we regularly update it with a Delaunay triangulation.
+        A tetrahedral grid extracts the mesh from this field with Marching Tetrahedra. We optimize its vertex positions freely.
+        At set iterations, we prune vertices where little detail is needed and insert new ones where the reconstruction needs more.
+        A Delaunay triangulation then rebuilds the grid, which keeps every tetrahedron valid as the vertices move.
         We render the mesh with differentiable rasterization, and depth-offset sampling shades a few samples around each surface point, which reduces geometric artifacts.
         Early in training, a volumetric rendering branch (dashed blue) adds supervision that stabilizes the optimization.
         We train the full representation end to end with an L1 loss on the rendered images.
