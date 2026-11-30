@@ -50,7 +50,7 @@
           ['ADELE (ours)', '0.91 1.14 0.95 1.19 2.60 1.23 1.73 1.44 1.38 2.19 1.71 0.68 1.70 2.85 1.35 0.92 1.27 1.28 1.47', true],
         ]],
       ],
-      note: 'Chamfer distance on 18 BlendedMVS scenes (lower is better). MILo and PGSR were trained with the same auxiliary mask loss as ours.',
+      note: 'Chamfer distance on 18 BlendedMVS scenes (lower is better).',
     },
     nerf: {
       columns: ['Chair', 'Drums', 'Ficus', 'Hotdog', 'Lego', 'Mats.', 'Mic', 'Ship', 'Avg'],
