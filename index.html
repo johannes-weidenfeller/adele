@@ -164,7 +164,7 @@
                    aria-label="Optimization of the Lego scene from a sphere to the final mesh. The tetrahedral grid glows blue around the mesh and contracts onto the surface, next to the current rendering and the ground-truth image of one training view.">
               <source src="static/components/adaptive-grid-light.mp4" type="video/mp4">
             </video>
-            <figcaption>Optimization on Lego. The tetrahedral grid (blue haze) concentrates around the surface as vertices move, are added and are pruned.</figcaption>
+            <figcaption>Optimization on Lego with a slice through the tetrahedral grid. The grid is coarse away from the surface and dense near it, as pruning and densification change the vertex count.</figcaption>
           </figure>
         </div>
 
@@ -183,7 +183,7 @@
                    aria-label="Optimization of the Lego scene with volumetric rendering first and mesh-based rendering later, next to the loss weights of the two branches.">
               <source type="video/mp4">
             </video>
-            <figcaption>Hybrid training on Lego. Volumetric rendering of the hash-grid SDF settles the coarse shape first. Its loss weight then falls to zero while the weight of mesh-based rendering rises, and the mesh recovers sharp detail.</figcaption>
+            <figcaption>Hybrid training on Lego. The volumetric branch (blue) recovers the coarse shape first. Its loss weight then decreases to zero while the weight of mesh-based rendering increases, and the mesh recovers fine detail.</figcaption>
           </figure>
           <figure class="weights-figure" id="weights-figure" hidden>
             <figcaption>Loss weights over training. Both branches start at 0.5, then the volumetric weight falls to zero and the mesh weight rises to one between iterations 1000 and 3000.</figcaption>
