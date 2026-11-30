@@ -192,7 +192,7 @@
         <div class="component-panel" role="tabpanel" id="panel-offset" aria-labelledby="tab-offset" hidden>
           <div class="component-text">
             <p>
-              Instead of shading one surface point per pixel, ADELE draws several samples around the rasterized depth by inverse sampling a sigmoid opacity profile and blends their colors. A learnable width sets how far the samples spread.
+              Instead of shading one surface point per pixel, ADELE draws several samples around the rasterized depth by inverse sampling a sigmoid opacity and blends their colors. A learnable width sets how far the samples spread.
               With more samples, the image-loss gradients on the mesh point more along the viewing direction. This lets the surface move along the ray, which corrects convex artifacts and recovers concave structures.
             </p>
           </div>
