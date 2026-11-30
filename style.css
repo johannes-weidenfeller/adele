@@ -839,3 +839,7 @@ h3.subhead {
   border-radius: .35rem;
   box-shadow: 0 0 0 .55rem var(--card);
 }
+
+.ablation-figure { margin: 1.25rem auto 0; max-width: 60rem; }
+.ablation-figure img { display: block; width: 100%; height: auto; border-radius: .35rem; }
+.ablation-figure figcaption { margin-top: .45rem; color: var(--muted); font-size: .85rem; text-align: center; text-wrap: balance; }

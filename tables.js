@@ -139,6 +139,14 @@
     legend.innerHTML = 'Cell colors mark the <span class="rank-1">1st</span>, <span class="rank-2">2nd</span> and <span class="rank-3">3rd</span> place in each column'
       + (key === 'nerf' ? ', ranked separately for PSNR and SSIM.' : '.');
     host.append(scroll, legend, note);
+    if (key === 'ablation') {
+      const fig = document.createElement('figure');
+      fig.className = 'ablation-figure';
+      fig.innerHTML = '<a href="static/images/ablations.webp"><img src="static/images/ablations.webp" width="2400" height="952" loading="lazy" decoding="async"'
+        + ' alt="Normal maps of four scenes. Top row: full ADELE. Bottom row: without mesh-based optimization, without hybrid training, without densification and without mesh offset rendering."></a>'
+        + '<figcaption>Top row: full model. Bottom row: the ablation variants named below each column, on DTU and BlendedMVS scenes.</figcaption>';
+      host.append(fig);
+    }
   }
   Object.keys(T).forEach(render);
 }
