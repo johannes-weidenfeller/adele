@@ -1,6 +1,6 @@
 // Set the YouTube video ID here (e.g. 'Ysh19mboTIU') once the video is uploaded.
 // While it is empty the page shows the 'Video coming soon' placeholder.
-const VIDEO_ID = '';
+const VIDEO_ID = 'xZ2UMFvLDXs';
 
 if (VIDEO_ID) {
   const slot = document.getElementById('video-slot');
