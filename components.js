@@ -44,29 +44,66 @@
     node.querySelectorAll('[style]').forEach(el => el.removeAttribute('style'));
   }
 
-  // Looping clips (teaser, adaptive grid): muted autoplay while on screen.
-  // With reduced motion they stay on the poster frame and get controls instead.
-  const clips = [...document.querySelectorAll('video[data-loop]')];
+  // Theme: follows the OS unless the header toggle chose one (saved in localStorage).
+  // Clips carry a light (white backdrop) and a dark (black backdrop) variant.
+  const root = document.documentElement;
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function settle() {
-    for (const v of clips) {
-      v.muted = true;
-      v.controls = still.matches;
-      if (still.matches) v.pause();
+  const toggle = document.getElementById('theme-toggle');
+  const clips = [...document.querySelectorAll('video[data-loop]')];
+  const onScreen = new Set();
+  const effective = () => root.dataset.theme || (osDark.matches ? 'dark' : 'light');
+
+  function sync(v) {
+    const dark = effective() === 'dark';
+    const src = dark ? v.dataset.srcDark : v.dataset.srcLight;
+    const poster = dark ? v.dataset.posterDark : v.dataset.posterLight;
+    const source = v.querySelector('source');
+    if (v.getAttribute('poster') !== poster) v.setAttribute('poster', poster);
+    v.muted = true;
+    v.controls = still.matches;
+    const changed = source.getAttribute('src') !== src;
+    if (changed) source.setAttribute('src', src);
+    const wantPlay = onScreen.has(v) && !still.matches;
+    if (changed && v.dataset.started) v.load();          // swap the variant in place
+    if (wantPlay) {
+      if (!v.dataset.started) { v.dataset.started = '1'; v.preload = 'auto'; v.load(); }
+      v.play().catch(() => {});
+    } else {
+      v.pause();
     }
   }
-  settle();
-  still.addEventListener('change', settle);
+
+  function applyTheme() {
+    const t = effective();
+    root.dataset.themeEffective = t;
+    if (toggle) toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    clips.forEach(sync);
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const next = effective() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('adele-theme', next); } catch (e) { /* private mode: not remembered */ }
+      applyTheme();
+    });
+  }
+  osDark.addEventListener('change', () => { if (!root.dataset.theme) applyTheme(); });
+  still.addEventListener('change', () => clips.forEach(sync));
+
+  // Looping clips play muted while on screen; with reduced motion they keep the
+  // poster frame and get controls instead.
   if ('IntersectionObserver' in window) {
     const seen = new IntersectionObserver(entries => {
       for (const e of entries) {
-        if (still.matches) continue;
-        if (e.isIntersecting) e.target.play().catch(() => {});
-        else e.target.pause();
+        if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target);
+        sync(e.target);
       }
     }, { threshold: 0.25 });
     clips.forEach(v => seen.observe(v));
-  } else if (!still.matches) {
-    clips.forEach(v => v.play().catch(() => {}));
+  } else {
+    clips.forEach(v => onScreen.add(v));
   }
+  applyTheme();
 }

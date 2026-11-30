@@ -1,19 +1,84 @@
 /* Look and structure follow the Jojo4D project page (ethz-vlg.github.io/jojo4d). */
 :root {
   color-scheme: light;
+  --bg: #fff;
   --text: #24272c;
   --muted: #4f5660;
   --surface: #f6f7f9;
   --line: #e0e3e8;
   --accent: #244b76;
+  --on-accent: #fff;
+  --panel: #fff;              /* buttons, menus, table cells */
+  --nav-bg: #282c32;
+  --nav-text: #fff;
+  --heading: #173752;
+  --shadow: rgb(27 43 59 / 14%);
+  --media-bg: #fff;           /* backdrop of the teaser and the clips (matches the white renders) */
+  --card: transparent;        /* frame around white figures; only drawn in the dark theme */
+  --note-border: #d99a1e;
+  --note-bg: #fff7e6;
+  --note-text: #5c4310;
+  --dashed: #c6ccd5;
+  /* normal-map colors (n * 0.5 + 0.5 in camera space) across a lit sphere, read
+     diagonally: up-left teal, facing lavender-blue, down-right magenta; deepened
+     on white so the wordmark keeps its contrast */
+  --brand: linear-gradient(160deg, #1f9e86 0%, #3d84c9 32%, #5b5ce0 52%, #9a4fd6 74%, #c23a9e 100%);
   --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+/* dark theme: follows the OS unless the header toggle chose light; or chosen there */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121418;
+    --text: #e6e8eb;
+    --muted: #a5acb6;
+    --surface: #1a1d22;
+    --line: #2f343c;
+    --accent: #8db4e6;
+    --on-accent: #0d1724;
+    --panel: #1d2026;
+    --nav-bg: #2f353e;
+    --nav-text: #fff;
+    --heading: #c6daf2;
+    --shadow: rgb(0 0 0 / 45%);
+    --media-bg: #000;
+    --card: #fff;
+    --note-border: #c98d1a;
+    --note-bg: #2e2716;
+    --note-text: #f0dcae;
+    --dashed: #3b414a;
+    --brand: linear-gradient(160deg, #4fd9b8 0%, #6fb0f2 30%, #8a88ff 52%, #c086f5 74%, #ee6fcd 100%);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121418;
+  --text: #e6e8eb;
+  --muted: #a5acb6;
+  --surface: #1a1d22;
+  --line: #2f343c;
+  --accent: #8db4e6;
+  --on-accent: #0d1724;
+  --panel: #1d2026;
+  --nav-bg: #2f353e;
+  --nav-text: #fff;
+  --heading: #c6daf2;
+  --shadow: rgb(0 0 0 / 45%);
+  --media-bg: #000;
+  --card: #fff;
+  --note-border: #c98d1a;
+  --note-bg: #2e2716;
+  --note-text: #f0dcae;
+  --dashed: #3b414a;
+  --brand: linear-gradient(160deg, #4fd9b8 0%, #6fb0f2 30%, #8a88ff 52%, #c086f5 74%, #ee6fcd 100%);
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
@@ -39,6 +104,42 @@ h1, h2 {
 }
 
 h1 { font-size: clamp(3rem, 8vw, 4.5rem); }
+
+/* the wordmark in normal-map colors; plain text color where background-clip fails */
+.brand {
+  display: inline-block;        /* the gradient spans the word, not the whole header width */
+  color: var(--text);
+  background: var(--brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand { background: none; -webkit-text-fill-color: currentColor; }
+}
+
+/* theme toggle, top right of the header */
+.project-header { position: relative; }
+.theme-toggle {
+  position: absolute;
+  top: .9rem;
+  right: var(--gutter);
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme-effective="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme-effective="dark"] .theme-toggle .icon-moon { display: none; }
 
 .project-title {
   margin: 0.6rem auto 0;
@@ -83,8 +184,8 @@ h1 { font-size: clamp(3rem, 8vw, 4.5rem); }
   gap: 0.4em;
   padding: 0.45rem clamp(0.65rem, 3vw, 1.05rem);
   border-radius: 999px;
-  background: #282c32;
-  color: white;
+  background: var(--nav-bg);
+  color: var(--nav-text);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
@@ -100,7 +201,7 @@ h1 { font-size: clamp(3rem, 8vw, 4.5rem); }
   stroke-linejoin: round;
 }
 
-.section-nav a:hover { background: var(--accent); }
+.section-nav a:hover { background: var(--accent); color: var(--on-accent); }
 
 :where(a, button, video, select):focus-visible {
   outline: 3px solid var(--accent);
@@ -113,7 +214,7 @@ figure { margin: 0; min-width: 0; }
 
 /* ---------- teaser ---------- */
 .teaser { padding-bottom: clamp(1.75rem, 5vw, 3rem); }
-.teaser img, .teaser video { display: block; width: 100%; height: auto; background: #000; }
+.teaser img, .teaser video { display: block; width: 100%; height: auto; background: var(--media-bg); }
 .teaser figcaption { margin: 0.4rem 0 0; color: var(--muted); }
 
 .teaser figcaption,
@@ -245,8 +346,8 @@ h3.subhead {
   padding: 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
-  background: white;
-  box-shadow: 0 4px 18px rgb(27 43 59 / 14%);
+  background: var(--panel);
+  box-shadow: 0 4px 18px var(--shadow);
   pointer-events: none;
   animation: method-reveal 180ms ease-out;
 }
@@ -278,7 +379,7 @@ h3.subhead {
   padding: .3rem .9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: white;
+  background: var(--panel);
   color: var(--text);
   font: inherit;
   font-size: .9rem;
@@ -291,7 +392,7 @@ h3.subhead {
 .segmented button[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 .segmented.small button { min-height: 1.9rem; padding: .2rem .7rem; font-size: .82rem; font-weight: 600; }
@@ -303,16 +404,16 @@ h3.subhead {
 .component-text { max-width: 47rem; margin: 0 auto 1rem; }
 .component-text p + p { margin-top: .6rem; }
 .component-panel figure :is(img, video) { display: block; width: 100%; height: auto; }
-.component-panel figure video { background: #000; border-radius: .25rem; }
+.component-panel figure video { background: var(--media-bg); border-radius: .25rem; }
 .offset-figure { max-width: 40rem; margin-inline: auto; }
 .component-panel figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; text-align: center; text-wrap: balance; }
 .todo-note {
   margin: .6rem auto 0 !important;
   max-width: 47rem;
   padding: .45rem .7rem;
-  border-left: 3px solid #d99a1e;
-  background: #fff7e6;
-  color: #5c4310;
+  border-left: 3px solid var(--note-border);
+  background: var(--note-bg);
+  color: var(--note-text);
   font-size: .82rem;
 }
 .weights-figure { max-width: 27rem; margin-inline: auto; }
@@ -338,7 +439,7 @@ h3.subhead {
   padding: .35rem .45rem;
   border: 1px solid var(--line);
   border-radius: .35rem;
-  background: #fff;
+  background: var(--panel);
   color: var(--text);
   font: inherit;
 }
@@ -407,12 +508,12 @@ h3.subhead {
   padding: .15rem .5rem;
   border-radius: .25rem;
   background: rgb(255 255 255 / 85%);
-  color: var(--text);
+  color: #24272c;                 /* the stage stays white in both themes */
   font-size: .8rem;
   font-weight: 650;
   pointer-events: none;
 }
-.comparison-tag.left { left: .5rem; color: var(--accent); }
+.comparison-tag.left { left: .5rem; color: #244b76; }
 .comparison-tag.right { right: .5rem; }
 
 .comparison-rule {
@@ -443,7 +544,7 @@ h3.subhead {
   width: 2rem;
   height: 2rem;
   transform: translate(-50%, -50%);
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   border-radius: 50%;
 }
@@ -507,7 +608,7 @@ h3.subhead {
 .results-table th:first-child, .results-table td:first-child {
   position: sticky;
   left: 0;
-  background: white;
+  background: var(--panel);
   text-align: left;
 }
 .results-table thead th { border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 600; }
@@ -524,11 +625,12 @@ h3.subhead {
 .results-table .is-ours th { font-weight: 750; color: var(--accent); }
 .results-table .is-ours td { font-weight: 650; }
 /* place colors read from the paper tables */
+.rank-1, .rank-2, .rank-3 { color: #24272c; }
 .rank-1 { background: #ffb2b2; }
 .rank-2 { background: #ffcc99; }
 .rank-3 { background: #fffa99; }
 .table-legend { margin-top: .5rem !important; color: var(--muted); font-size: .8rem; text-align: center; }
-.table-legend span { padding: 0 .3rem; border-radius: .2rem; color: var(--text); }
+.table-legend span { padding: 0 .3rem; border-radius: .2rem; color: #24272c; }
 .results-table .mean { border-left: 1px solid var(--line); font-weight: 650; }
 .table-note { margin-top: .5rem !important; color: var(--muted); font-size: .82rem; text-align: center; text-wrap: balance; }
 
@@ -561,25 +663,49 @@ h3.subhead {
   display: grid;
   place-items: center;
   height: 100%;
-  border: 1px dashed #c6ccd5;
+  border: 1px dashed var(--dashed);
   border-radius: .5rem;
   background: var(--surface);
   color: var(--muted);
   font-weight: 600;
 }
 
-/* ---------- failure cases (layout as on the Jojo4D page) ---------- */
+/* ---------- failure cases (collapsed by default, layout as on the Jojo4D page) ---------- */
 .limitations {
   border-top: 1px solid var(--line);
   background: var(--surface);
 }
-.limitations-intro { max-width: 47rem; margin: 0 auto; }
+.limitations-toggle > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  cursor: pointer;
+  list-style: none;
+}
+.limitations-toggle > summary::-webkit-details-marker { display: none; }
+.limitations-toggle > summary h2 { margin: 0; }
+.limitations-toggle > summary::after {
+  content: "";
+  width: .6rem;
+  height: .6rem;
+  flex: none;
+  margin-top: -.3rem;
+  border: solid var(--muted);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out, margin 150ms ease-out;
+}
+.limitations-toggle[open] > summary::after { transform: rotate(225deg); margin-top: .35rem; }
+.limitations-toggle > summary:hover::after { border-color: var(--accent); }
+.limitations-toggle > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: .3rem; }
+.limitations-intro { max-width: 47rem; margin: 1rem auto 0 !important; }
 .failure-case { max-width: 47rem; margin: 1.6rem auto 0; }
 .failure-case h3 {
   margin: 0 0 .6rem;
   padding-bottom: .45rem;
   border-bottom: 1px solid var(--line);
-  color: #173752;
+  color: var(--heading);
   font-size: 1.15rem;
 }
 .failure-pair {
@@ -593,4 +719,30 @@ h3.subhead {
 .failure-note { margin-top: .5rem !important; color: var(--muted); font-size: .93rem; }
 @media (max-width: 30rem) {
   .failure-pair { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .limitations-toggle > summary::after { transition: none; }
+}
+
+/* ---------- offset figure: ray diagram | alignment stack, equal heights ---------- */
+.offset-figure { max-width: 46rem; margin-inline: auto; }
+.offset-cols {
+  display: grid;
+  /* fr = width / height of each image, so both columns end up equally tall */
+  grid-template-columns: 1522fr 639fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+.offset-cols img { display: block; width: 100%; height: auto; }
+@media (max-width: 34rem) {
+  .offset-cols { grid-template-columns: 1fr; }
+  .offset-cols img.offset-alignment { width: 52%; margin-inline: auto; }
+}
+
+/* white figures (paper figures, method diagram, schedule plot) sit on a white card
+   in the dark theme; --card is transparent in the light theme */
+.method-diagram, .weights-figure, .offset-figure .offset-cols {
+  background: var(--card);
+  border-radius: .35rem;
+  box-shadow: 0 0 0 .55rem var(--card);
 }

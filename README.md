@@ -14,14 +14,24 @@ Plain HTML, CSS and JavaScript, no build step. Layout follows the Jojo4D project
 - `tools/render_results.py` renders every scene (GPU, nvdiffrast) into `static/results/<scene>/<view>/` and writes `data.js` (`--merge`)
 - `tools/scores.json` per-scene scores shown under the slider (paper Tables 1 to 3)
 
-## Media
+## Media and themes
 
-- `static/videos/teaser.mp4` (+ `teaser-poster.webp`, `static/images/social.jpg` for link previews): the qualitative part of the
-  SIGGRAPH Asia Fast Forward (re-rendered without the wordmark) with input images of each object on the left.
-- `static/components/adaptive-grid.mp4` (+ poster): the Lego optimization from the Fast Forward (`part1_optimization.mp4`).
-- `static/components/offset-rendering.webp`: paper Fig. 10 (left) above Fig. 4, cut from the arXiv PDF's embedded images.
+The page has a light and a dark theme. It follows the OS setting (`prefers-color-scheme`) until the
+header toggle picks one, which is saved in `localStorage` (`adele-theme`). Colors are tokens on `:root`
+in `style.css`, redefined for dark. White figures (paper figures, method diagram, schedule plot)
+sit on a white card in the dark theme. Result renders and failure images stay on white in both.
+
+- `static/videos/teaser{,-light}.mp4` (+ `teaser-poster{,-light}.webp`): the qualitative part of the
+  SIGGRAPH Asia Fast Forward, re-rendered without the wordmark on black and on white, with input
+  images of each object on the left. `static/images/social.jpg` is the link preview.
+- `static/components/adaptive-grid{,-light}.mp4` (+ posters): the Lego optimization with the adaptive
+  grid, on black and on white.
+- Clips list both variants in `data-src-light/-dark` and `data-poster-light/-dark`; `components.js`
+  picks one per theme, loads it when it scrolls into view and plays it muted. With reduced motion the
+  poster stays and controls appear.
+- `static/components/offset-ray.webp`, `offset-alignment.webp`: paper Fig. 10 (left) and Fig. 4
+  re-laid out vertically, cut from the arXiv PDF's embedded images.
 - `static/failures/`: crops of the result renders in `static/results/` with the artifact ringed.
-- Clips marked `data-loop` play muted while on screen (`components.js`); with reduced motion they show the poster and controls.
 - Build scripts: `/local/home/weidenfj/reconstruction/adele_site_media/` (`render/`, `scripts/`).
 
 ## Adding a baseline to the result sliders
