@@ -33,7 +33,7 @@
     score: root.querySelector('#cap-right-score'),
     tris: root.querySelector('#cap-right-tris'),
   };
-  const MODE_NAME = { normal: 'Normals', shaded: 'Shaded', colored: 'Vertex colors' };
+  const MODE_NAME = { normal: 'Normals', shaded: 'Clay', colored: 'Vertex colors' };
 
   const state = { dataset: null, scene: null, view: null, method: 'pgsr', mode: 'normal' };
   let generation = 0;
