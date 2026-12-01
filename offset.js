@@ -149,7 +149,7 @@
   const nBox = document.getElementById('ray-n');
   const nButtons = [...nBox.querySelectorAll('button')];
   const state = { width: +width.value, n: 5 };
-  const canvas = holder.querySelector('.ray-canvas');
+  const canvas = holder.querySelector('.ray-plot');
   function draw() {
     canvas.innerHTML = buildSVG(state);
     const svg = canvas.querySelector('svg');

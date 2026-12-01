@@ -794,6 +794,8 @@ h3.subhead {
 .ray-figure { max-width: 30rem; margin-inline: auto; }
 .ray-canvas svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .ray-canvas img { max-width: 24rem; margin-inline: auto; }
+.ray-formulas { display: grid; gap: .35rem; margin-top: .5rem; color: var(--text); font-size: 1.02rem; }
+.ray-formulas math { margin: 0; font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
 .ray-controls {
   display: none;
   flex-wrap: wrap;
