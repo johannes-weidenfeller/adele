@@ -107,6 +107,9 @@ METHODS = {
     'meshsplatting': ('MeshSplatting', _meshsplatting),
 }
 
+# Methods rendered but left out of the site (MeshSplatting: our own run is far worse than its paper numbers; hidden until rerun).
+HIDDEN = {'meshsplatting'}
+
 
 def ply_header(path):
     with open(path, 'rb') as f:
@@ -398,7 +401,7 @@ def render_scene(ds, ds_name, scene, args, rc, rpf, glctx, torch):
 
 def merge():
     scores = json.load(open(os.path.join(SITE, 'tools', 'scores.json')))
-    data = {'methods': {m: METHODS[m][0] for m in METHODS}, 'metrics': scores['metrics'], 'datasets': []}
+    data = {'methods': {m: METHODS[m][0] for m in METHODS if m not in HIDDEN}, 'metrics': scores['metrics'], 'datasets': []}
     for ds, ds_name, scenes in DATASETS:
         d = {'id': ds, 'name': ds_name, 'scenes': []}
         for scene in scenes:
@@ -407,6 +410,9 @@ def merge():
                 print('missing', p)
                 continue
             e = json.load(open(p))
+            e['methods'] = {m: v for m, v in e['methods'].items() if m not in HIDDEN}
+            for v in e['views']:
+                v['methods'] = [m for m in v['methods'] if m not in HIDDEN]
             name = f'Scan {scene}' if ds == 'dtu' else scene.capitalize()
             sc = scores['scores'].get(ds, {})
             d['scenes'].append(dict(
