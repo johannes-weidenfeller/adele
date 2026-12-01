@@ -812,7 +812,7 @@ h3.subhead {
 .offset-figures {
   display: grid;
   /* column widths in the ratio that gives both visuals about the same height (ray svg 600x540 plus formulas, three 644x581 alignment panels) */
-  grid-template-columns: 30fr 10fr;
+  grid-template-columns: 30fr 14fr;
   grid-template-rows: auto auto auto;
   column-gap: 2.5rem;
   max-width: 44rem;
@@ -830,7 +830,7 @@ h3.subhead {
 .offset-figures figcaption { grid-row: 3; align-self: start; }
 .alignment-card { grid-row: 1; align-self: start; }
 .alignment-card img { display: block; width: 100%; height: auto; }
-.alignment-stack { display: grid; gap: .55rem; margin: 0; }
+.alignment-stack { display: grid; gap: .55rem; margin: 0 auto; width: 71%; }
 .alignment-panel { margin: 0; }
 .alignment-panel .alignment-meta {
   display: flex; justify-content: space-between; align-items: baseline;
@@ -851,7 +851,7 @@ h3.subhead {
 @media (max-width: 46rem) {
   .offset-figures { grid-template-columns: minmax(0, 30rem); justify-content: center; }
   .offset-figures > figure { display: block; grid-row: auto; }
-  .alignment-figure { max-width: 13rem; margin: 2rem auto 0 !important; }
+  .alignment-figure { max-width: 18rem; margin: 2rem auto 0 !important; }
 }
 
 
