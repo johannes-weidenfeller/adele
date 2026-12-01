@@ -172,7 +172,6 @@
           <div class="component-text">
             <p>
               Purely mesh-based inverse rendering is sensitive to the initial SDF. ADELE first bootstraps a coarse geometry with NeuS-style volumetric rendering of the same hash-grid SDF and then shifts the loss weight to mesh-based rendering, which recovers sharp detail.
-              Keeping volumetric rendering for the whole optimization loses fine detail, and dropping it makes several scenes fail.
             </p>
           </div>
           <figure class="hybrid-clip" hidden>
