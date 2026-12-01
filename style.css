@@ -794,8 +794,6 @@ h3.subhead {
 .ray-figure { max-width: 30rem; margin-inline: auto; }
 .ray-canvas svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .ray-canvas img { max-width: 24rem; margin-inline: auto; }
-.ray-formulas { display: grid; gap: .35rem; margin-top: .5rem; color: var(--text); font-size: 1.02rem; }
-.ray-formulas math { margin: 0; font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", math; }
 .ray-controls {
   display: none;
   flex-wrap: wrap;
@@ -859,6 +857,9 @@ h3.subhead {
 
 .rf-label { fill: var(--text); font: 19px system-ui, -apple-system, "Segoe UI", sans-serif; }
 .rf-small { font-size: 16px; }
+.rf-math { font-family: "STIX Two Text", "Times New Roman", Times, serif; font-size: 21px; }
+.rf-math-small { font-size: 15px; }
+.rf-frac { stroke: var(--text); stroke-width: 1.3; }
 .rf-muted { fill: var(--muted); }
 .rf-halo, .rf-halo-solid { paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
 .rf-halo-solid { stroke: var(--fig-solid); }

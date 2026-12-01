@@ -113,6 +113,14 @@
     o.push(`<text class="rf-label rf-small" x="${X0 - 12}" y="${YTOP + 6}" text-anchor="end">1</text>`);
     o.push(`<text class="rf-label rf-small" x="${X0 - 12}" y="${Y0 + 6}" text-anchor="end">0</text>`);
     o.push(`<text class="rf-label" x="${X0 + 14}" y="${YTOP - 30}">Opacity</text>`);
+    // the curve's formula (paper Eq. for Psi), in the empty area below the curve's upper branch
+    o.push('<g class="rf-formula" aria-hidden="true">'
+      + '<text class="rf-label rf-math rf-halo" x="468" y="192" text-anchor="end"><tspan font-style="italic">Ψ</tspan>(<tspan font-style="italic">t</tspan>) =</text>'
+      + '<text class="rf-label rf-math rf-halo" x="520" y="177" text-anchor="middle">1</text>'
+      + '<path class="rf-frac" d="M476 185.5H564"/>'
+      + '<text class="rf-label rf-math rf-halo" x="520" y="211" text-anchor="middle">1 + <tspan font-style="italic">e</tspan>'
+      + '<tspan class="rf-math-small" dy="-9" font-style="italic">σ f</tspan><tspan class="rf-math-small">(</tspan><tspan class="rf-math-small" font-style="italic">t</tspan><tspan class="rf-math-small">)</tspan></text>'
+      + '</g>');
     o.push(`<text class="rf-label rf-muted rf-small rf-halo" x="${X1 + 18}" y="${Y0 + 30}" text-anchor="end">depth along the ray</text>`);
     o.push(`<text class="rf-label rf-muted rf-small rf-halo" x="${f(P0.x)}" y="${Y0 + 30}" text-anchor="middle">surface</text>`);
 
