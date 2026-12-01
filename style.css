@@ -813,8 +813,8 @@ h3.subhead {
 .ray-n .segmented button { min-width: 2.1rem; padding-inline: .55rem; }
 .offset-figures {
   display: grid;
-  /* column widths in the ratio that gives both visuals the same height (ray svg 600x540, alignment image 639x1500) */
-  grid-template-columns: 30fr 11.5fr;
+  /* column widths in the ratio that gives both visuals about the same height (ray svg 600x540 plus formulas, three 644x581 alignment panels) */
+  grid-template-columns: 30fr 10fr;
   grid-template-rows: auto auto auto;
   column-gap: 2.5rem;
   max-width: 44rem;
@@ -832,6 +832,24 @@ h3.subhead {
 .offset-figures figcaption { grid-row: 3; align-self: start; }
 .alignment-card { grid-row: 1; align-self: start; }
 .alignment-card img { display: block; width: 100%; height: auto; }
+.alignment-stack { display: grid; gap: .55rem; margin: 0; }
+.alignment-panel { margin: 0; }
+.alignment-panel .alignment-meta {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-top: .15rem; color: var(--muted);
+  font: .78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.alignment-panel .alignment-meta i { font-family: "STIX Two Math", "Cambria Math", serif; }
+.alignment-bar { margin-top: .2rem; }
+.alignment-bar .bar {
+  height: .45rem; border-radius: 2px;
+  background: linear-gradient(90deg, #30123b 0%, #4559cb 10%, #3e9bfe 20%, #19d5cd 30%, #46f884 40%, #a4fc3c 50%, #e1dd37 60%, #fea431 70%, #f05b12 80%, #c32503 90%, #7a0403 100%);
+}
+.alignment-bar .ticks {
+  display: flex; justify-content: space-between; margin-top: .15rem;
+  color: var(--muted); font: .72rem/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
 @media (max-width: 46rem) {
   .offset-figures { grid-template-columns: minmax(0, 30rem); justify-content: center; }
   .offset-figures > figure { display: block; grid-row: auto; }
@@ -863,7 +881,7 @@ h3.subhead {
 
 /* white figures (paper figures, method diagram, schedule plot) sit on a white card
    in the dark theme; --card is transparent in the light theme */
-.method-diagram, .weights-figure svg, .alignment-card {
+.method-diagram, .weights-figure svg {
   background: var(--card);
   border-radius: .35rem;
   box-shadow: 0 0 0 .55rem var(--card);

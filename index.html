@@ -222,9 +222,20 @@
             <figcaption>Samples along a camera ray sit at equal steps of a sigmoid opacity around the surface. The learned width sets their spread. One sample is plain rasterization.</figcaption>
           </figure>
           <figure class="alignment-figure">
-            <div class="alignment-card">
-              <img src="static/components/offset-alignment-vertical.webp" width="639" height="1500" loading="lazy" decoding="async"
-                   alt="Three renderings of a house colored by gradient alignment for one, three and five samples, with mean alignment rising from 0.40 to 0.47 to 0.54, next to a color bar from 0 to 1.">
+            <div class="alignment-card alignment-stack" role="img" aria-label="Three renderings of a house colored by gradient alignment for one, three and five samples, with mean alignment rising from 0.40 to 0.47 to 0.54, next to a color bar from 0 to 1.">
+              <figure class="alignment-panel">
+                <img src="static/components/alignment/align_N1.webp" width="644" height="581" loading="lazy" decoding="async" alt="">
+                <figcaption class="alignment-meta"><span>N = 1</span><span><i>r̄</i> = 0.40</span></figcaption>
+              </figure>
+              <figure class="alignment-panel">
+                <img src="static/components/alignment/align_N3.webp" width="644" height="581" loading="lazy" decoding="async" alt="">
+                <figcaption class="alignment-meta"><span>N = 3</span><span><i>r̄</i> = 0.47</span></figcaption>
+              </figure>
+              <figure class="alignment-panel">
+                <img src="static/components/alignment/align_N5.webp" width="644" height="581" loading="lazy" decoding="async" alt="">
+                <figcaption class="alignment-meta"><span>N = 5</span><span><i>r̄</i> = 0.54</span></figcaption>
+              </figure>
+              <div class="alignment-bar" aria-hidden="true"><div class="bar"></div><div class="ticks"><span>0</span><span>1</span></div></div>
             </div>
             <figcaption>Gradient alignment with the viewing direction for N = 1, 3, 5 samples. Red is aligned, r̄ is the mean.</figcaption>
           </figure>
