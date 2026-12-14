@@ -1,5 +1,6 @@
 import models
 from models.base import BaseModel
+import time
 import torch
 import radfoam
 import torch
@@ -793,6 +794,7 @@ class TetrahedralGrid(BaseModel):
         perturbation = 1e-6
         del_points = self.primal_points_uncontracted
         failures = 0
+        oom_retries = 0
         if rebuild:
             # RadFoam's kernels need ~8-11 GB of CUDA scratch (stack) while they run, which
             # release_cuda_stack_reservation() hands back between rebuilds. Return PyTorch's
@@ -807,6 +809,15 @@ class TetrahedralGrid(BaseModel):
                 )
                 release_cuda_stack_reservation()
                 break
+            except RuntimeError as e:
+                # on a GPU shared with other processes, a neighbour can take the memory
+                # this rebuild needs; wait for it to free up instead of aborting the run
+                if 'out of memory' not in str(e) or oom_retries >= 12:
+                    raise
+                oom_retries += 1
+                print(f"[grid] rebuild OOM (attempt {oom_retries}/12), retrying in 25s", flush=True)
+                torch.cuda.empty_cache()
+                time.sleep(25)
             except radfoam.TriangulationFailedError as e:
                 print("caught: ", e)
                 perturbation *= 2
