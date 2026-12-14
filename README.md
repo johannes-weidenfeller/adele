@@ -30,8 +30,8 @@ and Stanford-ORB.
 
 ## Installation
 
-The code needs Linux, an NVIDIA GPU with compute capability 8.0 or newer
-(tested: RTX 4090 / sm_89 and H200 / sm_90), a CUDA 12.x toolkit with `nvcc`,
+The code needs Linux, an NVIDIA GPU with compute capability 7.5 or newer
+(tested: Quadro RTX 6000 / sm_75, RTX 4090 / sm_89 and H200 / sm_90), a CUDA 12.x toolkit with `nvcc`,
 and Python 3.10. Three dependencies compile CUDA code at install time
 (tiny-cuda-nn, RadFoam) or on first import (nerfacc, nvdiffrast, the bundled
 `render/renderutils` plugin), so a working `nvcc` matching your PyTorch build is
@@ -60,11 +60,14 @@ pip install -r requirements.txt
 pip install git+https://github.com/NVlabs/nvdiffrast@v0.3.3
 
 # 5. tiny-cuda-nn (compiles one extension per listed architecture; keep only yours to save time,
-#    e.g. TCNN_CUDA_ARCHITECTURES=89 for an RTX 4090)
+#    e.g. TCNN_CUDA_ARCHITECTURES=89 for an RTX 4090, 75 for an RTX 2080 Ti / Quadro RTX 6000)
 TCNN_CUDA_ARCHITECTURES="80;86;89;90" pip install --no-build-isolation \
     "git+https://github.com/NVlabs/tiny-cuda-nn@dc44d0d#subdirectory=bindings/torch"
 
-# 6. RadFoam (GPU Delaunay triangulation); --recursive is required, the clone is ~1.5 GB
+# 6. RadFoam (GPU Delaunay triangulation); --recursive is required, the clone is ~1.5 GB.
+#    If the mesa submodule (gitlab.freedesktop.org) aborts with a connection reset, run
+#    `git submodule update --init --recursive --depth 1 external/submodules/mesa` inside radfoam/
+#    and continue; only its headers are used.
 git clone --recursive https://github.com/theialab/radfoam.git
 cd radfoam && git checkout 3e7b52cf74e37ab2ab5e695f53570f515f537e3d
 CUDAARCHS="80;86;89;90" pip install .
@@ -77,6 +80,7 @@ python -c "import sys; sys.path.insert(0,'.'); from render.renderutils import op
 
 Notes:
 
+- In a non-interactive shell (scripts, `ssh host cmd`), run `source <your conda>/etc/profile.d/conda.sh` before `source env.sh`. For a GPU older than sm_80, set `TORCH_CUDA_ARCH_LIST` (e.g. `7.5`) before sourcing it.
 - `env.sh` must be sourced in every shell that trains or evaluates: the JIT extensions need the CUDA include/library paths at runtime, and `TORCH_EXTENSIONS_DIR` keeps this environment's build cache separate from other environments.
 - RadFoam's Python package loads GLFW at import and needs the X11 runtime libraries (`libX11.so.6`); they are present on any desktop, on a bare server install `libx11-6`. No development headers are required.
 - RadFoam checks that it was compiled against the running PyTorch version; rebuild it (`pip install .`) after upgrading torch.
