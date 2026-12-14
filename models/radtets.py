@@ -413,6 +413,13 @@ class RadTetsModel(BaseModel):
             results[arg_name] = self.get_grid_feature(stored_name)
         return results
 
+    def _variance_uses_hashgrid(self):
+        for item in self.config.variance.input_parameters:
+            name = item if isinstance(item, str) else list(item.keys())[0]
+            if (self.feature_registry.get(name) or {}).get('storage', 'hashgrid') == 'hashgrid':
+                return True
+        return False
+
     def get_inv_s(self, x=None, hashgrid_features=None):
         variance_inputs = self._collect_features(self.config.variance.input_parameters, x, hashgrid_features)
         return self.variance_model(**variance_inputs)
@@ -1118,7 +1125,10 @@ class RadTetsModel(BaseModel):
             
             if num_offset_samples > 1:
                 cos = (t_dirs * gb_geometric_normal).sum(-1, keepdim=True).abs().clamp(min=self.config.mesh_offset_sampling.get('cos_min_clamp', 0.5)) if self.config.mesh_offset_sampling.get('cosine_scaling', True) else 1.0
-                if self.hashgrid is not None:
+                # only look the hash grid up here if inv_s actually reads from it; with
+                # the default global variance this full-image lookup was computed and
+                # thrown away (several GB at full resolution)
+                if self.hashgrid is not None and self._variance_uses_hashgrid():
                     hashgrid_features = self.hashgrid(gb_pos)
                 inv_s = self.get_inv_s(gb_pos, hashgrid_features)
                 gb_pos_eval, weights = self.sample_offset(gb_pos, view_pos, t_dirs, num_offset_samples, cos, inv_s)

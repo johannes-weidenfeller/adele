@@ -132,6 +132,10 @@ model:
   appearance:
     input_parameters:
       - appearance_params
+    # memory: shade the mesh pixels in chunks of 1M points and recompute each chunk in
+    # the backward pass (exact; same result, ~half the peak memory)
+    shade_chunk: 1000000
+    shade_chunk_checkpoint: true
 
     model:
       name: volume-radiance
@@ -184,6 +188,7 @@ model:
     point_initialization: random
     grid_resolution: 128
     num_init_points: 250000
+    dedup_voxel: 0   # micro-cluster guard off (paper setting); >0 (e.g. 0.001) only if RadFoam crashes
 
   # Hashgrid
   hashgrid:
@@ -219,7 +224,7 @@ system:
   val_background_color: white
   lambda_volumetric: [1000,0.5,0.0,3000]
   lambda_mesh: [1000,0.5,1.0,3000]
-  validation_ray_chunk: 16384
+  validation_ray_chunk: 4096
   validate_mesh: true
   validate_volumetric: true
   reg_loss:

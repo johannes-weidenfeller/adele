@@ -1315,6 +1315,7 @@ class RadtetsSystem(BaseSystem):
         grid.recompute_primal_points_uncontracted = True
         pu = grid.primal_points_uncontracted
         grid.triangulation = radfoam.Triangulation(pu.contiguous())   # rebuild Delaunay from loaded pts
+        from models.grid import release_cuda_stack_reservation; release_cuda_stack_reservation()
         # radfoam reorders points to its canonical layout; apply that permutation to
         # BOTH points and per-point features (mirrors initialize_points) so the tet
         # indices line up with the loaded features -- else the SDF is scrambled.

@@ -44,7 +44,9 @@ class MemoryLoggingCallback(Callback):
     @rank_zero_only
     def on_train_batch_end(self, trainer, pl_module, outputs, batch, batch_idx):
         if self.snapshot_step is not None and self.history_started:
-            if trainer.global_step == self.snapshot_step:
+            if trainer.global_step == self.snapshot_step and not getattr(self, '_snapshot_done', False):
+                # with gradient accumulation this hook runs once per micro-batch; dump only once
+                self._snapshot_done = True
                 snapshot_file = os.path.join(trainer.default_root_dir, f"memory_snapshot_step_{self.snapshot_step}.pkl")
                 print(f"Dumping memory snapshot to {snapshot_file}...")
                 torch.cuda.memory._dump_snapshot(snapshot_file)

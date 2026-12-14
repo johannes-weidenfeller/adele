@@ -15,6 +15,35 @@ from scipy.spatial import cKDTree
 import open3d as o3d
 
 
+_CUDART = None
+
+
+def release_cuda_stack_reservation():
+    """Give back the local-memory reservation RadFoam's Delaunay kernels leave behind.
+
+    The triangulation kernels use up to ~44 KB of stack per thread, and CUDA keeps a
+    reservation of (stack size x every thread the GPU can hold at once) after the
+    launch: ~11 GB on an H200, ~8 GB on an RTX 4090, for the rest of the process.
+    Resetting the stack limit to its default releases it. Exact: it only affects
+    scratch memory between kernel launches; the next triangulation re-reserves what
+    it needs while it runs. Silently skipped if the CUDA runtime cannot be reached.
+    """
+    global _CUDART
+    import ctypes
+    if _CUDART is None:
+        for name in ('libcudart.so.12', 'libcudart.so'):
+            try:
+                _CUDART = ctypes.CDLL(name)
+                break
+            except OSError:
+                continue
+        if _CUDART is None:
+            _CUDART = False
+    if _CUDART:
+        torch.cuda.synchronize()
+        _CUDART.cudaDeviceSetLimit(0, ctypes.c_size_t(1024))   # 0 = cudaLimitStackSize, 1024 = CUDA default
+
+
 def triangulation_with_retry(points, tries=12, wait=25):
     """radfoam.Triangulation makes one large raw cudaMalloc. On this shared box
     a neighbour process can land on the same GPU between our process start and
@@ -26,7 +55,9 @@ def triangulation_with_retry(points, tries=12, wait=25):
     import time
     for i in range(tries):
         try:
-            return radfoam.Triangulation(points)
+            tri = radfoam.Triangulation(points)
+            release_cuda_stack_reservation()
+            return tri
         except RuntimeError as e:
             if 'out of memory' not in str(e) or i == tries - 1:
                 raise
@@ -762,6 +793,11 @@ class TetrahedralGrid(BaseModel):
         perturbation = 1e-6
         del_points = self.primal_points_uncontracted
         failures = 0
+        if rebuild:
+            # RadFoam's kernels need ~8-11 GB of CUDA scratch (stack) while they run, which
+            # release_cuda_stack_reservation() hands back between rebuilds. Return PyTorch's
+            # cached-but-unused blocks first so that scratch fits again.
+            torch.cuda.empty_cache()
         while rebuild:
             if failures > 25:
                 raise RuntimeError("aborted triangulation after 25 attempts")
@@ -769,6 +805,7 @@ class TetrahedralGrid(BaseModel):
                 needs_permute = self.triangulation.rebuild(
                     del_points, incremental=incremental
                 )
+                release_cuda_stack_reservation()
                 break
             except radfoam.TriangulationFailedError as e:
                 print("caught: ", e)
@@ -941,24 +978,27 @@ class TetrahedralGrid(BaseModel):
         # points), and the full Delaunay rebuild below overflows its sorted_map
         # buckets on such clusters (illegal access, cuh:109). Extend the prune
         # mask so at most one point survives per fine voxel of contracted space.
-        with torch.no_grad():
-            vox = float(self.config.get('dedup_voxel', 2.0 / 2048.0))
-            p = self.primal_points
-            lo = p.min(dim=0).values - vox
-            occ = ((p - lo) / vox).long()
-            dims = occ.max(dim=0).values + 2
-            lin = (occ[:, 0] * dims[1] + occ[:, 1]) * dims[2] + occ[:, 2]
-            # keep the first point per voxel among the ones NOT already pruned;
-            # points already marked for pruning must not "reserve" a voxel.
-            lin_sort, order = torch.sort(lin + prune_mask.long() * (lin.max() + 1))
-            first = torch.ones_like(lin, dtype=torch.bool)
-            first[1:] = lin_sort[1:] != lin_sort[:-1]
-            dup = torch.zeros_like(first)
-            dup[order] = ~first
-            n_dup = int((dup & ~prune_mask).sum())
-            if n_dup > 0:
-                print(f"[prune] micro-cluster guard pruning {n_dup} voxel-duplicate points")
-            prune_mask = prune_mask | dup
+        vox = float(self.config.get('dedup_voxel', 0.0) or 0.0)
+        # Off by default (dedup_voxel: 0): it removes real surface detail (about half the
+        # mesh faces on DTU). Enable only if RadFoam crashes with illegal-address errors.
+        if vox > 0:
+            with torch.no_grad():
+                p = self.primal_points
+                lo = p.min(dim=0).values - vox
+                occ = ((p - lo) / vox).long()
+                dims = occ.max(dim=0).values + 2
+                lin = (occ[:, 0] * dims[1] + occ[:, 1]) * dims[2] + occ[:, 2]
+                # keep the first point per voxel among the ones NOT already pruned;
+                # points already marked for pruning must not "reserve" a voxel.
+                lin_sort, order = torch.sort(lin + prune_mask.long() * (lin.max() + 1))
+                first = torch.ones_like(lin, dtype=torch.bool)
+                first[1:] = lin_sort[1:] != lin_sort[:-1]
+                dup = torch.zeros_like(first)
+                dup[order] = ~first
+                n_dup = int((dup & ~prune_mask).sum())
+                if n_dup > 0:
+                    print(f"[prune] micro-cluster guard pruning {n_dup} voxel-duplicate points")
+                prune_mask = prune_mask | dup
         valid_points_mask = ~prune_mask
         optimizable_tensors = self.prune_optimizer(valid_points_mask)
         self.point_grad_accum = self.point_grad_accum[valid_points_mask]
@@ -1075,27 +1115,28 @@ class TetrahedralGrid(BaseModel):
         # access at sorted_map.cuh:109). Contracted coords are bounded, so a
         # global fine voxel grid is valid: drop candidates colliding with an
         # existing point or with each other at ~1e-3 resolution.
-        with torch.no_grad():
-            vox = float(self.config.get('dedup_voxel', 2.0 / 2048.0))
-            lo = torch.minimum(self.primal_points.min(dim=0).values,
-                               sampled_points.min(dim=0).values) - vox
-            occ_old = ((self.primal_points - lo) / vox).long()
-            occ_new = ((sampled_points - lo) / vox).long()
-            dims = torch.maximum(occ_old.max(dim=0).values, occ_new.max(dim=0).values) + 2
-            lin_old = (occ_old[:, 0] * dims[1] + occ_old[:, 1]) * dims[2] + occ_old[:, 2]
-            lin_new = (occ_new[:, 0] * dims[1] + occ_new[:, 1]) * dims[2] + occ_new[:, 2]
-            order = torch.argsort(lin_new)
-            keep_sorted = torch.ones_like(lin_new, dtype=torch.bool)
-            keep_sorted[1:] = lin_new[order][1:] != lin_new[order][:-1]  # first per voxel
-            keep = torch.zeros_like(keep_sorted)
-            keep[order] = keep_sorted
-            keep &= ~torch.isin(lin_new, lin_old.unique())
-        if int(keep.sum()) < num_new_points:
-            print(f"[densify] micro-cluster guard dropped {num_new_points - int(keep.sum())} of {num_new_points} candidates")
-        sampled_inds = sampled_inds[keep]
-        sampled_barycentric_coords = sampled_barycentric_coords[keep]
-        sampled_points = sampled_points[keep]
-        num_new_points = int(keep.sum())
+        vox = float(self.config.get('dedup_voxel', 0.0) or 0.0)
+        if vox > 0:
+            with torch.no_grad():
+                lo = torch.minimum(self.primal_points.min(dim=0).values,
+                                   sampled_points.min(dim=0).values) - vox
+                occ_old = ((self.primal_points - lo) / vox).long()
+                occ_new = ((sampled_points - lo) / vox).long()
+                dims = torch.maximum(occ_old.max(dim=0).values, occ_new.max(dim=0).values) + 2
+                lin_old = (occ_old[:, 0] * dims[1] + occ_old[:, 1]) * dims[2] + occ_old[:, 2]
+                lin_new = (occ_new[:, 0] * dims[1] + occ_new[:, 1]) * dims[2] + occ_new[:, 2]
+                order = torch.argsort(lin_new)
+                keep_sorted = torch.ones_like(lin_new, dtype=torch.bool)
+                keep_sorted[1:] = lin_new[order][1:] != lin_new[order][:-1]  # first per voxel
+                keep = torch.zeros_like(keep_sorted)
+                keep[order] = keep_sorted
+                keep &= ~torch.isin(lin_new, lin_old.unique())
+            if int(keep.sum()) < num_new_points:
+                print(f"[densify] micro-cluster guard dropped {num_new_points - int(keep.sum())} of {num_new_points} candidates")
+            sampled_inds = sampled_inds[keep]
+            sampled_barycentric_coords = sampled_barycentric_coords[keep]
+            sampled_points = sampled_points[keep]
+            num_new_points = int(keep.sum())
         new_params = {
             "primal_points": sampled_points
         }
