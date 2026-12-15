@@ -224,32 +224,11 @@ python scripts/orb_nvs.py --trial adele --gpu 0                 # extracted-mesh
 
 ## Memory and runtime
 
-GPU memory has two parts. The PyTorch tensors (hash grid, networks, rendering
-buffers) stay below about 10 GB with every provided config:
-
-| Config | Images per step | PyTorch peak |
-|---|---|---|
-| `dtu.yaml` | 4 x 4 (half resolution) | 7.6 GB |
-| `dtu_24gb.yaml` | 1 x 4 (half resolution) | 7.8 GB |
-| `bmvs.yaml` | 4 x 4 | 10.1 GB |
-| `nerf_synthetic.yaml` | 4 x 4 | 8.8 GB |
-| `orb.yaml` | 4 x 4 | 5.8 GB |
-
-On top of that, RadFoam's GPU Delaunay triangulation needs a scratch buffer while
-it builds the tetrahedralization: about 11 GB on an H200, less on GPUs with fewer
-streaming multiprocessors. ADELE releases it after every rebuild, so it is only
-held while a rebuild runs. Measured whole-process peaks:
-`dtu_24gb.yaml` 23.4 GB on a 24 GB Quadro RTX 6000 (trained end to end), and
-`dtu_fullres.yaml` (full 1554x1162 resolution, the setting of the scan106 close-up
-in the paper) about 29 GB on an H200. `dtu_24gb.yaml` costs a little accuracy
-(paper supplementary, Table 5: 0.53 mm vs 0.56 mm mean Chamfer on DTU).
-
-The mesh-rendering pass is shaded in chunks of 1M points that are recomputed in the
-backward pass (`model.appearance.shade_chunk`, `shade_chunk_checkpoint`); this is
-exact and roughly halves the rendering memory. On a GPU shared with other jobs, set
-`model.grid.release_cuda_stack=false` so that another process cannot take the
-triangulation scratch between rebuilds (peak memory then stays at the higher level
-for the whole run).
+The provided configs need about 20 GB of GPU memory. `dtu_24gb.yaml` fits a 24 GB
+GPU (tested on a Quadro RTX 6000) at a small cost in accuracy (paper supplementary,
+Table 5: 0.53 mm vs 0.56 mm mean Chamfer on DTU). The full-resolution
+`dtu_fullres.yaml` (the scan106 close-up in the paper) needs about 29 GB. On a GPU
+shared with other jobs, set `model.grid.release_cuda_stack=false`.
 
 Notes:
 
