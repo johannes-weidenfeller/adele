@@ -190,6 +190,7 @@ model:
     grid_resolution: 128
     num_init_points: 250000
     dedup_voxel: 0   # micro-cluster guard off (paper setting); >0 (e.g. 0.001) only if RadFoam crashes
+    release_cuda_stack: true   # free RadFoam's ~8-11 GB scratch between rebuilds; false on a GPU shared with other jobs
 
   # Hashgrid
   hashgrid:

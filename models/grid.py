@@ -17,6 +17,7 @@ import open3d as o3d
 
 
 _CUDART = None
+_RELEASE_STACK = True   # set from model.grid.release_cuda_stack in TetrahedralGrid.setup
 
 
 def release_cuda_stack_reservation():
@@ -30,6 +31,8 @@ def release_cuda_stack_reservation():
     it needs while it runs. Silently skipped if the CUDA runtime cannot be reached.
     """
     global _CUDART
+    if not _RELEASE_STACK:
+        return
     import ctypes
     if _CUDART is None:
         for name in ('libcudart.so.12', 'libcudart.so'):
@@ -83,6 +86,11 @@ def filter_random_points_knn(points, random_outside_points, threshold=0.01):
 @models.register('tetrahedral_grid')
 class TetrahedralGrid(BaseModel):
     def setup(self):
+        # true: hand RadFoam's CUDA stack scratch (~8-11 GB) back between triangulations
+        # (lowest peak memory). On a GPU shared with other jobs, false keeps it reserved
+        # so a neighbour cannot take it before the next rebuild.
+        global _RELEASE_STACK
+        _RELEASE_STACK = bool(self.config.get('release_cuda_stack', True))
 
         with torch.cuda.device(get_rank()):
 
@@ -812,10 +820,10 @@ class TetrahedralGrid(BaseModel):
             except RuntimeError as e:
                 # on a GPU shared with other processes, a neighbour can take the memory
                 # this rebuild needs; wait for it to free up instead of aborting the run
-                if 'out of memory' not in str(e) or oom_retries >= 12:
+                if 'out of memory' not in str(e) or oom_retries >= 48:
                     raise
                 oom_retries += 1
-                print(f"[grid] rebuild OOM (attempt {oom_retries}/12), retrying in 25s", flush=True)
+                print(f"[grid] rebuild OOM (attempt {oom_retries}/48), retrying in 25s", flush=True)
                 torch.cuda.empty_cache()
                 time.sleep(25)
             except radfoam.TriangulationFailedError as e:

@@ -148,7 +148,7 @@ def main():
         for i in range(0, V_t.shape[0], args.chunk):
             x = V_t[i:i + args.chunk]
             n = N_t[i:i + args.chunk]
-            hg = model.get_hashgrid_features(x)
+            hg = model.hashgrid(x) if model.hashgrid is not None else None   # raw features; _collect_features slices them
             sdf_in = model._collect_features(config.model.sdf.input_parameters, x, hg)
             sdf_out = model.sdf_model(**sdf_in)
             if isinstance(sdf_out, (tuple, list)):
