@@ -174,7 +174,7 @@ to `exp/radtets-<scene>/<trial_name>/`: the extracted mesh is
 `save/`, and TensorBoard logs under `runs/`. A full run takes 4,500 iterations,
 about 30 minutes on an H200 and roughly twice that on an RTX 4090.
 
-To fit in **24 GB** use `configs/adele/dtu_24gb.yaml` (one image per batch with
+On a **24 GB** GPU use `configs/adele/dtu_24gb.yaml` (one image per batch with
 4-step gradient accumulation instead of four images per batch; see
 [Memory and runtime](#memory-and-runtime)). The same two overrides work for every
 dataset config.
@@ -224,11 +224,32 @@ python scripts/orb_nvs.py --trial adele --gpu 0                 # extracted-mesh
 
 ## Memory and runtime
 
-Peak GPU memory of the full configuration is about 32 GB on DTU. The
-`dtu_24gb.yaml` variant (batch of one image, gradient accumulation over four
-steps) peaks below 23 GB and trains faster, at a small cost in accuracy (paper
-supplementary, Table 5: 0.53 mm vs 0.56 mm mean Chamfer on DTU). Most of the
-footprint comes from the GPU Delaunay triangulation.
+GPU memory has two parts. The PyTorch tensors (hash grid, networks, rendering
+buffers) stay below about 10 GB with every provided config:
+
+| Config | Images per step | PyTorch peak |
+|---|---|---|
+| `dtu.yaml` | 4 x 4 (half resolution) | 7.6 GB |
+| `dtu_24gb.yaml` | 1 x 4 (half resolution) | 7.8 GB |
+| `bmvs.yaml` | 4 x 4 | 10.1 GB |
+| `nerf_synthetic.yaml` | 4 x 4 | 8.8 GB |
+| `orb.yaml` | 4 x 4 | 5.8 GB |
+
+On top of that, RadFoam's GPU Delaunay triangulation needs a scratch buffer while
+it builds the tetrahedralization: about 11 GB on an H200, less on GPUs with fewer
+streaming multiprocessors. ADELE releases it after every rebuild, so it is only
+held while a rebuild runs. Measured whole-process peaks:
+`dtu_24gb.yaml` 23.4 GB on a 24 GB Quadro RTX 6000 (trained end to end), and
+`dtu_fullres.yaml` (full 1554x1162 resolution, the setting of the scan106 close-up
+in the paper) about 29 GB on an H200. `dtu_24gb.yaml` costs a little accuracy
+(paper supplementary, Table 5: 0.53 mm vs 0.56 mm mean Chamfer on DTU).
+
+The mesh-rendering pass is shaded in chunks of 1M points that are recomputed in the
+backward pass (`model.appearance.shade_chunk`, `shade_chunk_checkpoint`); this is
+exact and roughly halves the rendering memory. On a GPU shared with other jobs, set
+`model.grid.release_cuda_stack=false` so that another process cannot take the
+triangulation scratch between rebuilds (peak memory then stays at the higher level
+for the whole run).
 
 Notes:
 
