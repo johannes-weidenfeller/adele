@@ -174,10 +174,7 @@ to `exp/radtets-<scene>/<trial_name>/`: the extracted mesh is
 `save/`, and TensorBoard logs under `runs/`. A full run takes 4,500 iterations,
 about 30 minutes on an H200 and roughly twice that on an RTX 4090.
 
-On a **24 GB** GPU use `configs/adele/dtu_24gb.yaml` (one image per batch with
-4-step gradient accumulation instead of four images per batch; see
-[Memory and runtime](#memory-and-runtime)). The same two overrides work for every
-dataset config.
+To train DTU at full image resolution, use `configs/adele/dtu_fullres.yaml`.
 
 ## Evaluation
 
@@ -224,10 +221,7 @@ python scripts/orb_nvs.py --trial adele --gpu 0                 # extracted-mesh
 
 ## Memory and runtime
 
-The provided configs need about 20 GB of GPU memory. `dtu_24gb.yaml` fits a 24 GB
-GPU (tested on a Quadro RTX 6000) at a small cost in accuracy (paper supplementary,
-Table 5: 0.53 mm vs 0.56 mm mean Chamfer on DTU). The full-resolution
-`dtu_fullres.yaml` (the scan106 close-up in the paper) needs about 29 GB. On a GPU
+The provided configs need about 20 GB of GPU memory, `dtu_fullres.yaml` about 29 GB. On a GPU
 shared with other jobs, set `model.grid.release_cuda_stack=false`.
 
 Notes:

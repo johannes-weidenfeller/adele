@@ -1,6 +1,4 @@
-# ADELE on DTU at full image resolution (1554x1162), 4 images per optimizer step without
-# accumulation. This is the setting of the scan106 close-up in the paper (Fig. 8); all
-# quantitative DTU results (Table 1) use dtu.yaml (half resolution). Peak ~29 GB on an H200.
+# ADELE on DTU at full image resolution (1554x1162), 4 images per optimizer step. ~29 GB.
 # python launch.py --config configs/adele/dtu_fullres.yaml --gpu 0 --train dataset.scene=scan106
 
 name: radtets-${basename:${dataset.root_dir}}
